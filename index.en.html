@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "machine_learning_model_a_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Learning Model Atlas · Essence</title>
+<meta name="description" content="A one-page essence that draws the 27 classic machine learning models one by one on the same grid and explains them in plain language. A sister piece to the neural network structure atlas.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: 실험 노트 — 모눈 바탕 위에 모델 카드를 그룹별로 나열, 카드마다 그림 + 설명 + 상대평가 막대 */
+:root{
+  --bg:#F3F6F8; --paper:#FFFFFF; --ink:#16212B; --muted:#5B6874; --line:#C9D2DA; --edge:#9AA7B3;
+  --ptgray:#8A97A3; --accent:#1E55C8; --accent-soft:#E3EBFA; --warn:#B4630C; --warn-soft:#FBEEDD; --grid:rgba(30,85,200,.05);
+  --f-body:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1419; --paper:#171E25; --ink:#E4EAF0; --muted:#94A2AF; --line:#2B3640; --edge:#4E5C69;
+  --ptgray:#8391A0; --accent:#7FA8FF; --accent-soft:#1C2A44; --warn:#F0A75A; --warn-soft:#33260F; --grid:rgba(127,168,255,.05); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1419; --paper:#171E25; --ink:#E4EAF0; --muted:#94A2AF; --line:#2B3640; --edge:#4E5C69;
+  --ptgray:#8391A0; --accent:#7FA8FF; --accent-soft:#1C2A44; --warn:#F0A75A; --warn-soft:#33260F; --grid:rgba(127,168,255,.05); color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:1180px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.25}
+h1{font-size:clamp(28px,5vw,44px);font-weight:700;letter-spacing:-.02em}
+a{color:var(--accent)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lede{max-width:66ch;color:var(--muted);margin:12px 0 0}
+.byline{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-top:10px}
+header{display:grid;gap:4px;margin-bottom:32px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.intro{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-bottom:28px}
+.intro>*{min-width:0}
+.intro h2{font-size:18px;margin-bottom:8px}
+.intro p{margin:0 0 10px;max-width:66ch}
+.callout{background:var(--warn-soft);border-color:transparent}
+.callout h2{color:var(--warn)}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 12px;font-size:13px}
+.legend div{display:flex;align-items:center;gap:8px}
+.legend svg{flex:none}
+.metrics{display:grid;gap:6px;font-size:13.5px;margin:12px 0 0;padding:0;list-style:none}
+.metrics b{font-family:var(--f-mono);font-weight:600;font-size:12px;color:var(--accent)}
+.filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 4px}
+.filter span{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;color:var(--muted);margin-right:4px}
+.filter button{font:inherit;font-size:13px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--muted);cursor:pointer}
+.filter button:hover{color:var(--ink)}
+.filter button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:700}
+.filter button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.count{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-left:auto}
+section.group{margin-top:44px}
+.group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.group-head h2{font-size:22px}
+.group-head p{margin:0;color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.card h3{font-size:17px;min-width:0;overflow-wrap:anywhere}
+.abbr{font-family:var(--f-mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.fig{background:var(--bg);border-radius:8px;padding:10px;overflow:hidden;display:flex;justify-content:center}
+.fig svg{display:block;max-width:100%;height:auto;border-radius:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.go3d{align-self:flex-start;margin-top:2px;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.go3d:hover{background:var(--accent-soft)}
+.tags i{font-style:normal;font-family:var(--f-mono);font-size:11px;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.card p{margin:0;font-size:14px}
+.analogy{color:var(--muted)}
+.analogy::before{content:"Analogy  ";font-family:var(--f-mono);font-size:11px;color:var(--accent);letter-spacing:.06em}
+.uses{font-size:13.5px}
+.uses span{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;color:var(--muted);margin-right:6px}
+.hidden-diff{font-size:13px;background:var(--warn-soft);color:var(--ink);border-radius:6px;padding:6px 10px}
+.hidden-diff b{color:var(--warn);font-weight:700}
+.bars{display:grid;gap:5px;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
+.bar{display:grid;grid-template-columns:104px 1fr 22px;align-items:center;gap:8px;font-size:12px}
+.bar label{color:var(--muted);overflow-wrap:anywhere;line-height:1.25}
+.track{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.track i{height:7px;border-radius:2px;background:var(--line)}
+.track i.on{background:var(--accent)}
+.bar em{font-family:var(--f-mono);font-style:normal;font-size:11px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.summary{margin-top:48px}
+.summary h2{font-size:22px;margin-bottom:12px}
+.tbl{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:640px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+footer{margin-top:40px;font-size:12.5px;color:var(--muted);max-width:80ch}
+nav.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:14px;height:52px;padding-block:0}
+nav.top .logo{font-weight:700;white-space:nowrap;font-size:14px;color:var(--ink);text-decoration:none}
+nav.top .logo b{color:var(--accent)}
+nav.top .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+nav.top .links::-webkit-scrollbar{display:none}
+nav.top .links a{flex:none;font-size:13px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:999px}
+nav.top .links a:hover{background:var(--accent-soft);color:var(--ink)}
+.essence-note{background:var(--accent-soft);border-radius:10px;padding:12px 16px;font-size:14px;margin:14px 0 0;max-width:80ch}
+.next{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.next a{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 16px;text-decoration:none;color:var(--accent);font-weight:600;font-size:14px}
+.fig text{font-family:var(--f-mono);font-size:9px;fill:var(--muted)}
+@media (max-width:760px){.intro{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.count{margin-left:0;width:100%}}
+@media (max-width:560px){nav.top .logo{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Machine Learning Model Atlas · Essence">
+<meta name="dc.title" content="Machine Learning Model Atlas · Essence">
+<meta name="dc.date" content="2026-11-24">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Machine Learning Model Atlas · Essence">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top" aria-label="Go to this page"><div class="wrap"><a class="logo" href="#top">Machine learning model atlas <b>0</b></a><div class="links" id="navlinks"></div></div></nav>
+
+<div class="wrap" id="top">
+<header>
+  <div class="eyebrow">Page 0 · Essence · Beginner guide</div>
+  <h1>Drawing <span style="white-space:nowrap">27</span> machine learning models, one at a time</h1>
+  <p class="lede">From linear regression to boosting, clustering, and dimensionality reduction, we draw all 27 frequently encountered machine learning models on the same grid, and explain in plain language what each does and where it is strong or weak.</p>
+  <div class="byline">By Ahn Sangsun (CEO, M-Robo Inc.) · 2026-11-12</div>
+  <p class="essence-note">This page is a sister piece to the <a href="https://adminmrobo.github.io/neural_network_atlas/0_neural_network_essence.html">neural network structure atlas · Essence</a>. Where the neural network atlas draws the "wiring diagram," this atlas draws what the model "draws on the data." The 27th card leads on to the neural network atlas.</p>
+  <p class="essence-note">To explore the same 27 models in <b>3D</b> and experiment directly, go to the <a href="https://adminmrobo.github.io/machine_learning_in_3d/">machine learning lab (3D, 27-floor building)</a>. The <b>View on floor ○ of the 3D lab</b> button on each card links directly to that model's floor.</p>
+</header>
+
+<div class="intro">
+  <div class="panel callout">
+    <h2>First, a note: this atlas draws only the "shape of the drawing"</h2>
+    <p>Each figure shows, on a two-dimensional grid with a few scattered points, only <b>what the model draws</b>. You see whether it is a line, a curve, a box, or a cluster. Preprocessing (scaling the values), settings (hyperparameters), the loss function (what counts as an error), and data volume are all left out as if <b>fixed</b>.</p>
+    <p>So the evaluation on this page follows the same assumption: we compare, "if the other conditions are equal, which tasks does the <b>shape of the drawing alone</b> favor?"</p>
+    <p>A few of them, however, are models told apart <b>not by their shape but by exactly that missing element</b>. For example, ridge and lasso draw the very same straight line as linear regression and differ only in the penalty. In such cases the card marks this separately as a <b>difference not visible in the picture</b>.</p>
+  </div>
+  <div class="panel">
+    <h2>Figure legend</h2>
+    <div class="legend" id="legend"></div>
+    <ul class="metrics">
+      <li><b>Expressive power</b> how well it can capture complex patterns (accuracy ceiling)</li>
+      <li><b>Ease of interpretation</b> whether a person can read why it gave a given answer</li>
+      <li><b>Ease of use</b> whether it produces good results for beginners running default settings</li>
+      <li><b>Current practical use</b> how widely it is used in 2026 industry and research</li>
+    </ul>
+    <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">The star ratings are educational judgments comparing model characteristics under specified conditions. They are not accuracy rankings or industry usage statistics. <a href="criteria.html">Appendix on judgment criteria →</a></p>
+  </div>
+</div>
+
+<div class="filter" role="group" aria-label="View by task" id="filter"></div>
+
+<div id="groups"></div>
+
+<section class="summary" id="pick">
+  <h2>Choose at a glance</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>What you want to do</th><th>Model to look at first</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td>Numerical prediction, where explanation matters</td><td>Linear regression, ridge and lasso</td><td>Each coefficient reads as "how much this changes when the variable rises by 1." With many variables, lasso picks out the important ones.</td></tr>
+      <tr><td>Yes/no classification, probabilities needed</td><td>Logistic regression</td><td>The output is a probability explained by coefficients. It serves as a baseline to compare against other models.</td></tr>
+      <tr><td>Tabular data, performance first</td><td>Random forest → XGBoost, LightGBM, CatBoost</td><td>Set a baseline easily with random forest, then push performance up with boosting. If there are many categorical variables, CatBoost.</td></tr>
+      <tr><td>Decision rules must be shown to people</td><td>Decision Tree</td><td>Rules such as "approve if A and B" come out directly.</td></tr>
+      <tr><td>Little data</td><td>SVM, naive Bayes, Gaussian process</td><td>The boundary is stable even with few points. A Gaussian process also tells you the uncertainty.</td></tr>
+      <tr><td>Grouping similar things without labels</td><td>k-means, DBSCAN</td><td>Round blobs suggest k-means; if the groups are irregular or contain outliers, DBSCAN.</td></tr>
+      <tr><td>Too many variables, want to see them visually</td><td>PCA, t-SNE·UMAP</td><td>PCA for compression and preprocessing; t-SNE and UMAP for drawing a two-dimensional map.</td></tr>
+      <tr><td>Finding odd points without labels</td><td>Isolation Forest</td><td>Uses the property that outlying points remain isolated after only a few cuts.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<div class="next"><a href="#top">↑ Back to top</a><a href="criteria.html">Star rating criteria (appendix) →</a><a href="https://adminmrobo.github.io/machine_learning_in_3d/">Machine learning lab (3D) →</a><a href="https://adminmrobo.github.io/neural_network_atlas/0_neural_network_essence.html">Neural network structure atlas · Essence →</a></div>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">Concepts, methods, biological correspondences, claims, and open questions from this page, gathered in one place. Search, click an entry to see its neighbors, and use "Go to explanation" to return to the body text.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">Download the knowledge index with sources as a file. Used for Zotero (BibTeX, RIS), Protégé (Turtle), Neo4j and Gephi (CSV), and merging multiple pages (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "index", "nodes": [{"id": "lab:method/pca", "type": "Term", "label": {"ko": "PCA", "en": "principal component analysis"}, "page": "index", "anchor": "#pick", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "biz", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "주성분 분석. 분산이 가장 큰 방향의 축으로 투영하는 선형 차원 축소.", "en": "Principal component analysis. A linear dimensionality reduction that projects onto the axes of greatest variance."}}, {"id": "lab:concept/tsne-umap", "type": "Concept", "label": {"ko": "t-SNE·UMAP", "en": "t-SNE and UMAP"}, "page": "index", "anchor": "#pick", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "ai"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/random-forest", "type": "Method", "label": {"ko": "랜덤 포레스트", "en": "Random forest"}, "page": "index", "anchor": "#pick", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "ai", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "나무 수백 그루의 다수결", "en": "Majority vote of hundreds of trees"}}, {"id": "lab:topic/pca", "type": "Topic", "label": {"ko": "주성분 분석", "en": "Principal component analysis"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tsne-umap", "type": "Topic", "label": {"ko": "t-SNE·UMAP", "en": "t-SNE and UMAP"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/random-forest", "type": "Topic", "label": {"ko": "랜덤 포레스트", "en": "Random forest"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:method/pca", "p": "lab:broader", "o": "lab:topic/pca", "anchor": "#pick", "confidence": "medium"}, {"s": "lab:concept/tsne-umap", "p": "lab:broader", "o": "lab:topic/tsne-umap", "anchor": "#pick", "confidence": "medium"}, {"s": "lab:concept/random-forest", "p": "lab:broader", "o": "lab:topic/random-forest", "anchor": "#pick", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"머신러닝 모델 도감 · 엣센스","schema:dateCreated":"2026-11-24","schema:version":"1.1","dct:isPartOf":"머신러닝 모델 도감 · 엣센스","schema:about":[{"@id":"lab:method/pca"},{"@id":"lab:concept/tsne-umap"},{"@id":"lab:concept/random-forest"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:method/pca","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"PCA","@language":"ko"},{"@value":"principal component analysis","@language":"en"}],"skos:definition":[{"@value":"주성분 분석. 분산이 가장 큰 방향의 축으로 투영하는 선형 차원 축소.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#pick","lab:broader":[{"@id":"lab:topic/pca"}],"skos:broader":[{"@id":"lab:topic/pca"}]},{"@id":"lab:concept/tsne-umap","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"t-SNE·UMAP","@language":"ko"},{"@value":"t-SNE and UMAP","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#pick","lab:broader":[{"@id":"lab:topic/tsne-umap"}],"skos:broader":[{"@id":"lab:topic/tsne-umap"}]},{"@id":"lab:concept/random-forest","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"랜덤 포레스트","@language":"ko"},{"@value":"Random forest","@language":"en"}],"skos:definition":[{"@value":"나무 수백 그루의 다수결","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#pick","lab:broader":[{"@id":"lab:topic/random-forest"}],"skos:broader":[{"@id":"lab:topic/random-forest"}]},{"@id":"lab:topic/pca","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"주성분 분석","@language":"ko"},{"@value":"Principal component analysis","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/tsne-umap","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"t-SNE·UMAP","@language":"ko"},{"@value":"t-SNE and UMAP","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/random-forest","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"랜덤 포레스트","@language":"ko"},{"@value":"Random forest","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Machine Learning Model Atlas · Essence", "number": "02", "series": "Machine Learning Model Atlas · Essence", "date": "2026-11-24", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/pca", "lab:concept/tsne-umap", "lab:concept/random-forest"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/machine_learning_model_atlas/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Machine learning model atlas · Essence. Machine learning model atlas · Essence, v1.1.", "title_ko": "머신러닝 모델 도감 · 엣센스", "series_ko": "머신러닝 모델 도감 · 엣센스", "suggestedCitation_ko": "안상선 (2026). 머신러닝 모델 도감 · 엣센스. 머신러닝 모델 도감 · 엣센스, v1.1.", "language": ["en"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  This atlas does not copy any specific original chart; it borrows the format of the neural network structure atlas to newly organize classic machine learning models. The groupings follow the categories in the scikit-learn user guide (linear models, neighbors, support vector machines, trees, ensembles, clustering, dimensionality reduction). The year on each card is the year of the representative source frequently cited; the same idea often appeared earlier. The figures were newly drawn over invented points for illustration and are not actual training results.
+</footer>
+</div>
+
+<script>
+/* ---------- 그리기 도구 ---------- */
+const NS="http://www.w3.org/2000/svg", W=220, H=130;
+const C={A:"#F5C518",B:"#1AA3F0",C:"#9B7BF0",U:"var(--ptgray)",N:"#E8479B",G:"#5DC21E",M:"#F26A12"};
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){return Math.sqrt(-2*Math.log(r()+1e-9))*Math.cos(2*Math.PI*r())}
+function blob(r,cx,cy,sx,sy,n,ok){const o=[];let g=0;while(o.length<n&&g++<6000){const x=cx+gauss(r)*sx,y=cy+gauss(r)*sy;if(x<9||x>211||y<9||y>121)continue;if(ok&&!ok(x,y))continue;if(o.some(p=>Math.hypot(p[0]-x,p[1]-y)<7))continue;o.push([x,y])}return o}
+const f=v=>(+v).toFixed(1);
+const dot=(x,y,c,r=3.6)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${C[c]||c}" stroke="var(--bg)" stroke-width=".8"/>`;
+const dots=(ps,c,r)=>ps.map(p=>dot(p[0],p[1],c,r)).join("");
+const ln=(x1,y1,x2,y2,c=C.M,w=1.8,extra="")=>`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${extra}/>`;
+const path=(d,c=C.M,w=1.8,extra="")=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
+const shade=(pts,c,o=.13)=>`<polygon points="${pts}" fill="${C[c]}" opacity="${o}"/>`;
+const rect=(x,y,w,h,c,o=.13)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${C[c]}" opacity="${o}"/>`;
+const txt=(x,y,s,anchor="start")=>`<text x="${x}" y="${y}" text-anchor="${anchor}">${s}</text>`;
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const cen=ps=>[mean(ps.map(p=>p[0])),mean(ps.map(p=>p[1]))];
+function arrow(x1,y1,x2,y2,c=C.M,w=2,o=1){const a=Math.atan2(y2-y1,x2-x1),s=6;
+  const p=(t)=>`${f(x2-s*Math.cos(a+t))},${f(y2-s*Math.sin(a+t))}`;
+  return `<g opacity="${o}">${ln(x1,y1,x2,y2,c,w)}<polygon points="${f(x2+2*Math.cos(a))},${f(y2+2*Math.sin(a))} ${p(.5)} ${p(-.5)}" fill="${c}"/></g>`}
+
+/* ---------- 공용 가상 데이터 ---------- */
+// 두 집단(직선으로 갈리는 배치)
+const MID=[107.5,65], NV=[85/93.94,-40/93.94], UV=[40/93.94,85/93.94];
+const sd=(x,y)=>(x-MID[0])*NV[0]+(y-MID[1])*NV[1];
+const r1=rng(11);
+const CA=blob(r1,62,88,17,15,9,(x,y)=>sd(x,y)<-11), CB=blob(r1,152,44,17,15,9,(x,y)=>sd(x,y)>11);
+const bline=(m=0,c=C.M,w=1.8,extra="")=>ln(MID[0]-130*UV[0]+m*NV[0],MID[1]-130*UV[1]+m*NV[1],MID[0]+130*UV[0]+m*NV[0],MID[1]+130*UV[1]+m*NV[1],c,w,extra);
+const halves=()=>shade("0,0 76.9,0 138.1,130 0,130","A")+shade("76.9,0 220,0 220,130 138.1,130","B");
+// 회귀용 점
+const r2=rng(5);
+const RP=Array.from({length:12},(_,i)=>{const x=18+i*16.6+(r2()-.5)*6;return[x,104-.36*(x-18)+gauss(r2)*8]});
+// 나무용 점 (직선 하나로는 못 가르는 배치)
+const r3=rng(23);
+const TA=blob(r3,58,94,14,11,8,(x,y)=>x<95&&y>65), TB=blob(r3,160,62,18,22,9,(x,y)=>x>116), TB2=blob(r3,52,28,13,8,4,(x,y)=>x<95&&y<45);
+const treePts=(big)=>dots(TA,"A")+dots(TB,"B")+dots(TB2,"B",big?6.5:3.6);
+const treeShade=()=>rect(0,0,105,55,"B")+rect(0,55,105,75,"A")+rect(105,0,115,130,"B");
+// 곡선 회귀용 점
+const r4=rng(8);
+const GP_=Array.from({length:15},(_,i)=>{const x=16+i*13.4;return[x,65-36*Math.sin((x-16)/188*Math.PI*2)+gauss(r4)*4]});
+
+/* ---------- 모델별 그림 ---------- */
+const FIG={
+ lr(){const mx=mean(RP.map(p=>p[0])),my=mean(RP.map(p=>p[1]));
+   const b=RP.reduce((s,p)=>s+(p[0]-mx)*(p[1]-my),0)/RP.reduce((s,p)=>s+(p[0]-mx)**2,0),a=my-b*mx;
+   return RP.map(p=>ln(p[0],p[1],p[0],a+b*p[0],"var(--edge)",1)).join("")+ln(6,a+b*6,214,a+b*214)+dots(RP,"A")},
+ coef(kind){const v=[.9,-.62,.5,.16,-.12,.3],bw=20,x0=28,y0=66,s=52;let o=ln(14,y0,206,y0,"var(--edge)",1);
+   v.forEach((c,i)=>{const x=x0+i*29,full=c*s;
+     const sh=kind==="ridge"?c*.55:Math.sign(c)*Math.max(Math.abs(c)-.25,0),hh=sh*s;
+     o+=`<rect x="${x}" y="${f(full>0?y0-full:y0)}" width="${bw}" height="${f(Math.abs(full))}" fill="none" stroke="var(--edge)" stroke-width="1" stroke-dasharray="3 2"/>`;
+     if(Math.abs(hh)>.01)o+=`<rect x="${x}" y="${f(hh>0?y0-hh:y0)}" width="${bw}" height="${f(Math.abs(hh))}" fill="${C.M}"/>`;
+     else o+=`<circle cx="${x+bw/2}" cy="${y0}" r="4" fill="var(--bg)" stroke="${C.N}" stroke-width="1.6"/>`;
+     o+=txt(x+bw/2,126,"w"+(i+1),"middle")});
+   return o+txt(214,12,kind==="ridge"?"All shrink a little":"Small ones become 0","end")},
+ logr(){return halves()+bline(-14,C.M,1,'opacity=".35"')+bline(14,C.M,1,'opacity=".35"')+bline(-28,C.M,1,'opacity=".15"')+bline(28,C.M,1,'opacity=".15"')+bline()+dots(CA,"A")+dots(CB,"B")},
+ lda(){const a=cen(CA),b=cen(CB);const el=(c,k)=>`<ellipse cx="${f(c[0])}" cy="${f(c[1])}" rx="36" ry="22" transform="rotate(-18 ${f(c[0])} ${f(c[1])})" fill="${C[k]}" fill-opacity=".1" stroke="${C[k]}" stroke-width="1.2"/>`;
+   const plus=c=>ln(c[0]-5,c[1],c[0]+5,c[1],"var(--ink)",1.6)+ln(c[0],c[1]-5,c[0],c[1]+5,"var(--ink)",1.6);
+   return el(a,"A")+el(b,"B")+ln(a[0],a[1],b[0],b[1],"var(--edge)",1,'stroke-dasharray="3 3"')+bline()+dots(CA,"A")+dots(CB,"B")+plus(a)+plus(b)},
+ knn(){const q=[114,72],all=[...CA.map(p=>[...p,"A"]),...CB.map(p=>[...p,"B"])].map(p=>[...p,Math.hypot(p[0]-q[0],p[1]-q[1])]).sort((a,b)=>a[3]-b[3]);
+   const k=all.slice(0,3);
+   return `<circle cx="${q[0]}" cy="${q[1]}" r="${f(k[2][3]+5)}" fill="${C.N}" fill-opacity=".07" stroke="${C.N}" stroke-width="1.2" stroke-dasharray="4 3"/>`+k.map(p=>ln(q[0],q[1],p[0],p[1],C.N,1.2)).join("")+dots(CA,"A")+dots(CB,"B")+dot(q[0],q[1],"N",4.6)+txt(q[0]-8,q[1]+16,"New point","end")},
+ svm(){const all=[...CA,...CB],m=Math.min(...all.map(p=>Math.abs(sd(p[0],p[1]))));
+   const ring=all.filter(p=>Math.abs(sd(p[0],p[1]))<m+2.5).map(p=>`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="7" fill="none" stroke="${C.N}" stroke-width="1.6"/>`).join("");
+   return halves()+bline(-m,C.M,1.2,'stroke-dasharray="5 4"')+bline(m,C.M,1.2,'stroke-dasharray="5 4"')+bline()+dots(CA,"A")+dots(CB,"B")+ring},
+ ksvm(){const r=rng(31),inn=blob(r,110,65,13,9,8,(x,y)=>((x-110)/34)**2+((y-65)/22)**2<1);
+   const out=Array.from({length:13},(_,i)=>{const a=i/13*2*Math.PI+.2;return[110+(78+(r()-.5)*14)*Math.cos(a),65+(46+(r()-.5)*8)*Math.sin(a)]});
+   return rect(0,0,220,130,"B",.1)+`<ellipse cx="110" cy="65" rx="52" ry="31" fill="var(--bg)"/><ellipse cx="110" cy="65" rx="52" ry="31" fill="${C.A}" fill-opacity=".16" stroke="${C.M}" stroke-width="1.8"/>`+dots(inn,"A")+dots(out,"B")},
+ nb(){const bell=(mu,s,k,horiz)=>{let d="";for(let t=-3;t<=3.01;t+=.25){const u=mu+t*s,v=22*Math.exp(-.5*t*t);d+=(d?"L":"M")+(horiz?`${f(u)},${f(128-v)}`:`${f(2+v)},${f(u)}`)}
+     return `<path d="${d}Z" fill="${C[k]}" fill-opacity=".28" stroke="${C[k]}" stroke-width="1.2"/>`};
+   const st=(ps,i)=>{const m=mean(ps.map(p=>p[i]));return[m,Math.sqrt(mean(ps.map(p=>(p[i]-m)**2)))]};
+   return bell(...st(CA,0),"A",1)+bell(...st(CB,0),"B",1)+bell(...st(CA,1),"A",0)+bell(...st(CB,1),"B",0)+dots(CA,"A")+dots(CB,"B")},
+ gp(){const xs=[28,52,80,152,174],m=x=>66+26*Math.sin(x/30),w=x=>3+25*(1-Math.exp(-((Math.min(...xs.map(v=>Math.abs(v-x)))/30)**2)));
+   let up="",dn="",mid="";for(let x=4;x<=216;x+=4){up+=`${x},${f(m(x)-w(x))} `;dn=`${x},${f(m(x)+w(x))} `+dn;mid+=(mid?"L":"M")+`${x},${f(m(x))}`}
+   return `<polygon points="${up}${dn}" fill="${C.M}" opacity=".18"/>`+path(mid)+xs.map(x=>dot(x,m(x),"A",4)).join("")+txt(112,14,"Wide band where there are no points","middle")},
+ dt(){return treeShade()+ln(105,0,105,130)+ln(0,55,105,55)+treePts()+txt(109,125,"Question 1")+txt(4,51,"Question 2")},
+ forest(seed,k,jx,jy){const r=rng(seed);let o=treeShade();for(let i=0;i<k;i++){const vx=105+(r()-.5)*2*jx,hy=55+(r()-.5)*2*jy;o+=path(`M0,${f(hy)}H${f(vx)}V130`,C.G,1,'opacity=".75"')}
+   return o+path("M0,55H90Q105,55 105,70V130",C.M,2.2)+treePts()},
+ ada(){return rect(0,0,105,130,"A")+rect(105,0,115,130,"B")+ln(105,0,105,130)+ln(0,52,105,52,C.G,1.4,'stroke-dasharray="5 4"')+treePts(1)+txt(109,125,"Tree 1")+txt(4,64,"Tree 2")},
+ gbm(){const step=k=>{const bw=200/k;let d="";for(let i=0;i<k;i++){const a=10+i*bw,b=a+bw,ps=GP_.filter(p=>p[0]>=a&&p[0]<b),y=mean(ps.map(p=>p[1]));d+=(i?`V${f(y)}`:`M${a},${f(y)}`)+`H${b}`}return d};
+   return path(step(2),"var(--edge)",1.2)+path(step(4),C.G,1.3)+path(step(8),C.M,2)+dots(GP_,"A")},
+ tree(kind){let e="",n="";const ys=[16,48,80,112],lv=[C.G,C.B,C.C];
+   if(kind==="leaf"){const P=[[70,14],[40,42,0],[100,42,0],[75,70,2],[130,70,2],[105,98,4],[160,98,4],[140,122,6],[180,122,6]],leaf=[1,3,5,7,8];
+     P.forEach((p,i)=>{if(i)e+=ln(P[p[2]][0],P[p[2]][1],p[0],p[1],"var(--edge)",1.1)});
+     P.forEach((p,i)=>{n+=dot(p[0],p[1],leaf.includes(i)?"M":"G",leaf.includes(i)?4:5.2)});return e+n+txt(8,122,"Deepen the steepest leaf first")}
+   const X=[Array.from({length:8},(_,i)=>24+i*24.6)];for(let d=0;d<3;d++){const p=X[0],q=[];for(let i=0;i<p.length;i+=2)q.push((p[i]+p[i+1])/2);X.unshift(q)}
+   if(kind==="sym")for(let d=0;d<3;d++){e+=ln(18,ys[d],216,ys[d],lv[d],.8,'stroke-dasharray="2 4" opacity=".6"');n+=txt(2,ys[d]+3,"Q"+(d+1))}
+   for(let d=0;d<3;d++)X[d].forEach((x,i)=>{e+=ln(x,ys[d],X[d+1][2*i],ys[d+1],"var(--edge)",1.1)+ln(x,ys[d],X[d+1][2*i+1],ys[d+1],"var(--edge)",1.1)});
+   X.forEach((row,d)=>row.forEach(x=>{n+=dot(x,ys[d],d===3?"M":(kind==="sym"?lv[d]:"G"),d===3?4:5.2)}));return e+n},
+ kmeans(){const r=rng(41),g=[blob(r,52,92,14,12,8),blob(r,112,34,17,10,8),blob(r,172,88,14,13,8)],k=["A","B","C"];let o="",t="";
+   g.forEach((ps,i)=>{const c=cen(ps);o+=ps.map(p=>ln(p[0],p[1],c[0],c[1],"var(--edge)",.9)).join("");t+=dots(ps,k[i]);
+     t+=ln(c[0]-5,c[1]-5,c[0]+5,c[1]+5,C.M,2.6)+ln(c[0]-5,c[1]+5,c[0]+5,c[1]-5,C.M,2.6)});return o+t},
+ hac(){const x=i=>22+i*25,L=112;const U=(a,b,h)=>{const d=path(`M${f(a[0])},${a[1]}V${h}H${f(b[0])}V${b[1]}`,"var(--edge)",1.3);return[[(a[0]+b[0])/2,h],d]};
+   const lf=i=>[x(i),L];let o="";const m=(a,b,h)=>{const[u,d]=U(a,b,h);o+=d;return u};
+   const l=m(m(lf(0),lf(1),98),m(lf(2),lf(3),92),68),rr=m(m(lf(4),lf(5),100),m(lf(6),lf(7),88),60);m(l,rr,20);
+   return o+ln(6,42,214,42,C.M,1.6,'stroke-dasharray="6 4"')+txt(214,37,"Cut here for 2 groups","end")+[0,1,2,3].map(i=>dot(x(i),L+6,"A")).join("")+[4,5,6,7].map(i=>dot(x(i),L+6,"B")).join("")},
+ dbscan(){const r=rng(52),moon=(cx,cy,a0,a1)=>Array.from({length:13},(_,i)=>{const a=a0+(a1-a0)*i/12;return[cx+45*Math.cos(a)+(r()-.5)*5,cy+40*Math.sin(a)+(r()-.5)*5]});
+   const a=moon(85,84,Math.PI*1.05,Math.PI*1.95),b=moon(138,58,Math.PI*.05,Math.PI*.95),nz=[[16,16],[40,118],[204,14]];
+   const eps=p=>`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="12" fill="${C.N}" fill-opacity=".08" stroke="${C.N}" stroke-width="1" stroke-dasharray="3 3"/>`;
+   return eps(a[3])+eps(a[4])+eps(a[5])+eps(b[7])+eps(b[8])+dots(a,"A")+dots(b,"B")+dots(nz,"U")+txt(26,20,"Noise")},
+ gmm(){const r=rng(63),a=blob(r,82,72,24,13,10),b=blob(r,142,58,20,18,10);
+   const el=(cx,cy,sx,sy,k)=>[1.1,2].map(s=>`<ellipse cx="${cx}" cy="${cy}" rx="${sx*s}" ry="${sy*s}" fill="${C[k]}" fill-opacity=".09" stroke="${C[k]}" stroke-width="1.1"/>`).join("");
+   const za=p=>Math.hypot((p[0]-82)/24,(p[1]-72)/13),zb=p=>Math.hypot((p[0]-142)/20,(p[1]-58)/18);
+   const two=(p,k)=>Math.abs(za(p)-zb(p))<1?dot(p[0],p[1],"A")+`<path d="M${f(p[0])},${f(p[1]-3.6)}A3.6,3.6 0 0 1 ${f(p[0])},${f(p[1]+3.6)}Z" fill="${C.B}"/>`:dot(p[0],p[1],k);
+   return el(82,72,24,13,"A")+el(142,58,20,18,"B")+a.map(p=>two(p,"A")).join("")+b.map(p=>two(p,"B")).join("")},
+ pca(){const r=rng(71),u=[.906,-.423],v=[.423,.906],ps=[];while(ps.length<17){const a=gauss(r)*36,b=gauss(r)*8,x=110+a*u[0]+b*v[0],y=68+a*u[1]+b*v[1];if(x>12&&x<208&&y>12&&y<118)ps.push([x,y])}
+   return dots(ps,"U")+arrow(110,68,110+84*u[0],68+84*u[1])+arrow(110,68,110+30*v[0],68+30*v[1],C.M,2,.6)+txt(150,36,"PC1","middle")+txt(128,104,"PC2")},
+ embed(kind){const r=rng(kind==="umap"?88:81),k=["A","B","C"],L=[];while(L.length<15){const a=r()*2*Math.PI,d=Math.sqrt(r())*33,p=[46+d*Math.cos(a),62+d*Math.sin(a),k[L.length%3]];if(!L.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<8))L.push(p)}
+   const cs=kind==="umap"?[[146,40],[176,70],[150,100]]:[[150,30],[196,66],[146,96]];
+   const R=[];cs.forEach((c,i)=>blob(r,c[0],c[1],6.5,6.5,5).forEach(p=>R.push([...p,k[i]])));
+   let e="";if(kind==="umap"){const near=(P,p)=>P.filter(q=>q!==p&&q[2]===p[2]).sort((a,b)=>Math.hypot(a[0]-p[0],a[1]-p[1])-Math.hypot(b[0]-p[0],b[1]-p[1]))[0];
+     [L,R].forEach(P=>P.forEach(p=>{const q=near(P,p);e+=ln(p[0],p[1],q[0],q[1],"var(--edge)",1)}));
+     e+=ln(cs[0][0],cs[0][1],cs[1][0],cs[1][1],"var(--edge)",.9,'stroke-dasharray="2 3"')+ln(cs[1][0],cs[1][1],cs[2][0],cs[2][1],"var(--edge)",.9,'stroke-dasharray="2 3"')}
+   return `<circle cx="46" cy="62" r="42" fill="none" stroke="var(--edge)" stroke-width="1" stroke-dasharray="3 4"/>`+e+arrow(96,62,118,62,"var(--muted)",1.6)+[...L,...R].map(p=>dot(p[0],p[1],p[2])).join("")+txt(46,124,"High-dimensional","middle")+txt(170,124,"2D map","middle")},
+ iso(){const r=rng(93),ps=blob(r,92,74,17,14,15,(x,y)=>x<150);
+   return ln(60,0,60,130,C.G,1,'opacity=".7"')+ln(0,74,166,74,C.G,1,'opacity=".7"')+ln(92,74,92,130,C.G,1,'opacity=".7"')+ln(92,100,166,100,C.G,1,'opacity=".7"')+ln(118,0,118,74,C.G,1,'opacity=".7"')
+     +ln(166,0,166,130)+ln(166,48,220,48)+dots(ps,"U")+dot(192,24,"N",4.8)+txt(170,124,"①")+txt(206,60,"②")+txt(162,14,"Isolated after 2 cuts","end")},
+ mlp(){const L=[3,4,4,2],xs=[38,86,134,182],k=["A","G","G","M"],pos=L.map((n,i)=>Array.from({length:n},(_,j)=>[xs[i],65+(j-(n-1)/2)*27]));let e="";
+   for(let i=0;i<3;i++)pos[i].forEach(a=>pos[i+1].forEach(b=>e+=ln(a[0],a[1],b[0],b[1],"var(--edge)",1)));
+   return e+pos.map((p,i)=>dots(p,k[i],8)).join("")}
+};
+function draw(n){const[k,...a]=n.fig;return `<svg viewBox="0 0 ${W} ${H}" width="${W*1.25}" xmlns="${NS}" role="img" aria-label="${n.name} figure">${FIG[k](...a)}</svg>`}
+
+/* ---------- 도감 데이터 ---------- */
+const NN="https://adminmrobo.github.io/neural_network_atlas/0_neural_network_essence.html";
+/* 3D 머신러닝 연구소(machine_learning_in_3d)의 층 번호. 키는 카드 약어(abbr의 ' · ' 앞) */
+const LAB3D="https://adminmrobo.github.io/machine_learning_in_3d/";
+const FLOOR3D={"LR":1,"kNN":2,"LogR":3,"DT":4,"k-means":5,"NB":6,"Ridge":7,"Lasso":8,"PCA":9,"HAC":10,"LDA":11,"SVM":12,"RF":13,"ET":14,"DBSCAN":15,"AdaBoost":16,"iForest":17,"GMM":18,"Kernel SVM":19,"GBM":20,"XGB":21,"LGBM":22,"CatBoost":23,"GP":24,"t-SNE":25,"UMAP":26,"MLP":27};
+const fl3d=n=>FLOOR3D[n.abbr.split(" · ")[0]];
+const GROUPS=[
+ {id:"linear",nav:"Linear",t:"Linear models",d:"Draws one line (a plane if there are many variables) through the data. The oldest, and still the baseline for every comparison.",items:[
+  {name:"Linear regression",abbr:"LR · 1805",fig:["lr"],task:["Regression"],what:"Draws the line that minimizes the sum of squared vertical distances (errors) between the points and the line.",an:"Laying one stick across scattered nails at the position where it wobbles least.",good:"A baseline for numerical prediction; coefficients directly show the size of each variable's effect",bad:"Cannot capture curved relationships, and one far-off point (outlier) pulls the line",r:[1,5,5,4]},
+  {name:"Ridge regression",abbr:"Ridge · 1970",fig:["coef","ridge"],task:["Regression"],what:"Adds to linear regression a penalty for \"don't let the coefficients grow too big.\" In the figure, the dotted line is the original coefficient and orange is the shrunken one.",an:"A meeting facilitator who lowers every team member's voice a little.",good:"When there are several similar variables (multicollinearity), reducing overfitting",bad:"Does not erase useless variables to 0, so the model does not become simpler",hidden:"The shape of the line is the same as linear regression. The only difference is the penalty added to the loss (the sum of squared coefficients, L2).",r:[1,4,5,4]},
+  {name:"Lasso regression",abbr:"Lasso · 1996",fig:["coef","lasso"],task:["Regression"],what:"Changes the penalty to the sum of absolute values of the coefficients. Less important coefficients become exactly 0 (pink circles), so variables are selected automatically.",an:"A facilitator who simply turns off the mic of members who speak weakly.",good:"Variable selection, data with more variables than observations, simple models",bad:"If several variables are similar, it keeps only one of them arbitrarily",hidden:"Only the type of penalty (L1) differs from ridge. That small difference yields the property of \"making things 0.\"",r:[1,5,4,4]},
+  {name:"Logistic regression",abbr:"LogR · 1958",fig:["logr"],task:["Classification"],what:"Puts the linear score into an S-shaped curve to convert it to a probability between 0 and 1. Despite the name it is a classification method. The farther from the boundary, the more confident the prediction.",an:"An inspection where the chance of passing rises gradually as the score goes up.",good:"A baseline for binary classification; interpretable probabilities and coefficients (credit scoring, medical statistics)",bad:"The boundary is a straight line, so it cannot separate intertwined shapes",hidden:"Its defining features are the S-shaped function (sigmoid) that converts to probability and the log loss. The figure shows only the straight boundary.",r:[2,5,5,5]},
+  {name:"Linear discriminant analysis",abbr:"LDA · 1936",fig:["lda"],task:["Classification","Dimensionality reduction"],what:"Assumes the two groups follow bell-shaped distributions of the same form, and finds the direction where the two centers (+) are most separated, then splits along it.",an:"A group photographer who finds the angle where the two crowds overlap least.",good:"Classification with little data; dimensionality reduction using labels",bad:"Performance drops if the distributional assumption does not hold",hidden:"The boundary is a straight line, as in logistic regression. The difference is the approach of assuming a distribution and computing from it.",r:[2,4,5,2]},
+ ]},
+ {id:"neighbor",nav:"Neighbors · margin · probability",t:"Neighbors · margin · probability",d:"Ask nearby points, widen the distance to the boundary, or compute probabilities. These classics work on fundamentally different principles.",items:[
+  {name:"k-nearest neighbors",abbr:"kNN · 1951",fig:["knn"],task:["Classification","Regression"],what:"Learns nothing in advance. When a new point arrives, it finds the k nearest neighbors and decides the answer by majority vote (or average for numbers).",an:"Asking the three nearest houses in a new neighborhood and doing as they do.",good:"A simple baseline; finding similar items (the origin of recommendation and vector search)",bad:"Slow with lots of data, and with many variables the idea of \"nearness\" becomes blurry",hidden:"Distance measures and feature scaling (normalization) heavily shape the results.",r:[3,4,4,3]},
+  {name:"Support Vector Machine",abbr:"SVM · 1995",fig:["svm"],task:["Classification"],what:"Draws the boundary so the road (dashed lines) between the two groups is as wide as possible. Only the few points touching the road edges (pink rings) define the boundary.",an:"Building the widest possible road between two towns.",good:"Classification of few samples with many features (e.g., document classification)",bad:"Slow on very large datasets, and does not directly output probabilities",r:[2,3,4,3]},
+  {name:"Kernel SVM",abbr:"Kernel SVM · 1992",fig:["ksvm"],task:["Classification"],what:"Imagine moving the points into a higher dimension and drawing a flat boundary there. Bring it back to the original grid and it becomes a curved boundary.",an:"Flicking marbles mixed on a table into the air, then sliding paper into the gap that opens at a different height.",good:"Curved boundaries on small to medium datasets",bad:"Computation grows steeply as data increases, and it is sensitive to hyperparameter settings",hidden:"The kernel function (RBF, polynomial, etc.) you choose determines the shape of the boundary.",r:[4,2,3,2]},
+  {name:"Naive Bayes",abbr:"NB · 1960s",fig:["nb"],task:["Classification"],what:"Naively assumes the variables are independent. It multiplies the probabilities computed separately along the horizontal and vertical axes (bell curves at the margins) and picks the most plausible group.",an:"A detective who weighs each piece of evidence separately and multiplies the scores.",good:"Document classification such as spam filtering, very fast training, small datasets",bad:"If the variables are strongly entangled, it becomes overconfident in its probability estimates",r:[2,4,5,3]},
+  {name:"Gaussian Process",abbr:"GP · 1990s",fig:["gp"],task:["Regression"],what:"Instead of a single curve, it works with a distribution over possible curves. Alongside the predicted values (orange line), it also reports how uncertain it is (the band).",an:"A forecaster who speaks confidently near the observation stations and gives wide error ranges for the open sea.",good:"Experimental design with little data, Bayesian optimization (searching settings)",bad:"Becomes very expensive once the data exceeds several thousand points",hidden:"The kernel determines how smooth the curve is.",r:[4,3,2,3]},
+ ]},
+ {id:"tree",nav:"Trees and Forests",t:"Trees and Forests",d:"Chains yes/no questions to cut the grid into rectangular cells. Gathering many trees makes a forest.",items:[
+  {name:"Decision Tree",abbr:"DT · 1984",fig:["dt"],task:["Classification","Regression"],what:"\"Is the horizontal value bigger than the threshold?\" It keeps asking questions like this, one after another, to split the data into boxes. Each box has a single answer.",an:"A game of twenty questions.",good:"The rules can be read directly, so it is easy to explain, and it needs almost no preprocessing",bad:"A small change in the data can reshape the tree dramatically, and it easily overfits",r:[3,5,4,3]},
+  {name:"Random Forest",abbr:"RF · 2001",fig:["forest",7,4,9,8],task:["Classification","Regression"],what:"Samples the data and variables slightly differently, grows hundreds of trees separately (green lines), and decides the answer by majority vote (orange line).",an:"Hundreds of judges each receiving different materials, voting together.",good:"A reliable default for tabular data that works well even with little tuning",bad:"Unlike a single tree, its rules cannot be read directly, and the model becomes large",hidden:"The key is the training procedure: resampling the data (bagging) and random selection of variables.",r:[4,3,5,5]},
+  {name:"Extra Trees",abbr:"ET · 2006",fig:["forest",19,7,22,16],task:["Classification","Regression"],what:"Like Random Forest, but the split thresholds are also chosen at random. The trees become even more varied, and training gets faster.",an:"A judging panel that even draws the questions by lottery.",good:"Fast training, noisy data",bad:"Too much randomness can make it worse than Random Forest when data is scarce",hidden:"Only the procedure differs: split thresholds are chosen at random rather than picking the \"best\" value.",r:[4,3,5,2]},
+ ]},
+ {id:"boost",nav:"Boosting",t:"Boosting",d:"Builds weak trees one after another. Each new tree corrects the mistakes of the trees before it.",items:[
+  {name:"AdaBoost",abbr:"AdaBoost · 1997",fig:["ada"],task:["Classification"],what:"Increases the weight of points the previous tree got wrong (big dots) so the next tree focuses on them. The trees' answers are combined with weights based on their performance.",an:"A mistake notebook: collecting only the wrong answers and solving them again.",good:"The original form of boosting, for simple classification problems",bad:"Swayed by noise and outliers, which can dominate its weights",r:[3,3,4,2]},
+  {name:"Gradient Boosting",abbr:"GBM · 2001",fig:["gbm"],task:["Regression","Classification"],what:"Each next tree learns to predict the errors (residuals) left by the previous trees. Going from gray to green to orange, the steps become finer.",an:"A sculptor who roughs out the shape and then gradually refines what remains.",good:"A strong performer on tabular prediction, and you can freely choose the loss function",bad:"Learns sequentially, so it is slow and has many hyperparameters",r:[5,2,3,3]},
+  {name:"XGBoost",abbr:"XGB · 2016",fig:["tree","level"],task:["Regression","Classification"],what:"Gradient boosting enhanced with regularization (penalties) and more precise error information, with refined handling of parallel computation and missing values. Trees grow evenly layer by layer.",an:"Giving the same sculptor better tools and a detailed work manual.",good:"The standard in tabular data competitions and industry",bad:"Many hyperparameters, so tuning takes time",hidden:"The difference lies in the regularization term of the objective and implementation techniques. The steps it draws are shaped the same as in Gradient Boosting.",r:[5,2,3,5]},
+  {name:"LightGBM",abbr:"LGBM · 2017",fig:["tree","leaf"],task:["Regression","Classification"],what:"Groups values into bins (histogram) for fast computation, and grows the leaf with the largest error first. As a result, the tree deepens unevenly.",an:"A construction crew that digs the most urgent spot first.",good:"Large tabular datasets, fast training and low memory use",bad:"With little data, the deepened branches are prone to overfitting",hidden:"The difference lies in the order of tree growth (leaf-wise) and the computation method.",r:[5,2,3,5]},
+  {name:"CatBoost",abbr:"CatBoost · 2018",fig:["tree","sym"],task:["Regression","Classification"],what:"Accepts categorical variables with text labels as-is. It builds symmetric trees in which every node on the same level uses the same question (Q1, Q2, Q3).",an:"An interview where every candidate gets the same questions in the same order.",good:"Data with many categorical variables; it works well even with default settings",bad:"Training can be relatively slow",hidden:"The key is an ordered boosting procedure that respects the order during training to prevent target leakage.",r:[5,2,4,4]},
+ ]},
+ {id:"cluster",nav:"Clustering",t:"Clustering",d:"Groups similar points without any answer labels. The colors are groups assigned by the model, not correct answers given by a person.",items:[
+  {name:"k-Means",abbr:"k-means · 1957",fig:["kmeans"],task:["Clustering"],what:"Place k center points (✕), assign each point to its nearest center, then move each center to the average position of its group. Repeat until nothing changes.",an:"Choosing k class presidents and having each student line up behind the nearest one.",good:"Fast clustering such as customer segmentation, light even on large data",bad:"You must set k in advance, and it only finds round clumps well",r:[2,4,5,5]},
+  {name:"Hierarchical Clustering",abbr:"HAC · 1963",fig:["hac"],task:["Clustering"],what:"Repeatedly merges the two closest groups to build a tree diagram (dendrogram). Cutting it horizontally at a chosen height determines the groups.",an:"A family tree drawn by connecting close relatives first.",good:"You can decide the number of groups afterward, and the merging process is visible",bad:"Slow and memory-hungry on large data",hidden:"The tree changes depending on how the distance between groups is measured (nearest point, average, variance increase, etc.).",r:[2,5,4,3]},
+  {name:"DBSCAN",abbr:"DBSCAN · 1996",fig:["dbscan"],task:["Clustering","Anomaly Detection"],what:"If enough neighbors lie within a set radius (pink circle), points are linked into one cluster. Isolated points that cannot link are left as noise.",an:"A human chain formed by people holding hands.",good:"Handles irregular shapes, does not need to know the number of groups, and separates outliers",bad:"Where density varies from place to place, a single radius struggles to fit everything",r:[3,3,3,3]},
+  {name:"Gaussian Mixture Model",abbr:"GMM · 1977",fig:["gmm"],task:["Clustering"],what:"Assumes the data came from several bell-shaped distributions mixed together. For each point, it answers with a probability of which distribution it belongs to (points in overlapping areas are split roughly half and half).",an:"Several overlapping spotlights. The center area is lit by both.",good:"Overlapping groups, elongated elliptical clusters, cases where membership probabilities are needed",bad:"Sensitive to starting positions, and you must specify the number of distributions",hidden:"The key is a training procedure (EM) that alternates between computing membership probabilities and updating the distributions.",r:[3,3,3,3]},
+ ]},
+ {id:"reduce",nav:"Dimensionality reduction",t:"Dimensionality reduction",d:"Compressing by reducing the number of variables, or making data visible.",items:[
+  {name:"Principal Component Analysis",abbr:"PCA · 1901",fig:["pca"],task:["Dimensionality reduction"],what:"Finds the direction in which the data spreads the most (PC1), then the next most spread-out direction perpendicular to it (PC2). Keeping only the long axes achieves compression.",an:"Shining a flashlight from the angle where the shadow is longest.",good:"Variable compression, noise reduction, preprocessing for other models",bad:"It only finds straight directions and misses curved structures",r:[2,4,5,5]},
+  {name:"t-SNE",abbr:"t-SNE · 2008",fig:["embed","tsne"],task:["Dimensionality reduction"],what:"Re-arranges the points in 2D so that points that were close in the original space remain close. Groups that looked mixed show up as clumps.",an:"Arranging seats so that friends sit next to each other.",good:"Looking at high-dimensional data visually",bad:"Distances and sizes between clumps can't be trusted, and it can't be applied directly to new data",hidden:"The picture changes depending on the perplexity setting, which determines how many neighbors each point is considered to have.",r:[4,2,3,4]},
+  {name:"UMAP",abbr:"UMAP · 2018",fig:["embed","umap"],task:["Dimensionality reduction"],what:"Connects neighbor relations into a web of links, then unfolds it into 2D while preserving the shape of that web.",an:"Laying a knitted net out flat on a table.",good:"Visualizing large data; faster than t-SNE and preserves more of the overall structure",bad:"The picture changes with the settings, so interpretation needs caution",hidden:"The neighbor count and minimum distance settings govern how \"clumped\" versus \"spread out\" the result looks.",r:[4,2,3,4]},
+ ]},
+ {id:"bridge",nav:"Anomaly detection and bridge",t:"Anomaly detection, and a bridge to neural networks",d:"One forest that spots odd points, and the final card leading into the neural network catalog.",items:[
+  {name:"Isolation Forest",abbr:"iForest · 2008",fig:["iso"],task:["Anomaly Detection"],what:"Randomly draws lines to split points off one at a time. An outlier (pink) is left alone after just two cuts, while points in a dense area need many cuts.",an:"A child who stood apart on the playground gets isolated after just a few random splits.",good:"Anomaly detection without labels; fast even on large data",bad:"Subtle anomalies hidden inside a normal cluster can be missed",r:[3,3,4,4]},
+  {name:"Multilayer Perceptron",abbr:"MLP · 1986",fig:["mlp"],task:["Classification","Regression"],what:"A neural network with hidden layers (green) stacked between the input (yellow) and the output (orange). It is the last box of this catalog and the first box of the <a href=\""+NN+"\">neural network architecture catalog</a>.",an:"A subcontractor of a subcontractor: each layer recombines the features produced by the layer before it.",good:"Complex patterns when data is sufficient; the starting point toward images and text",bad:"For tabular data, boosting is often better and easier to handle",hidden:"This card is drawn as a wiring diagram rather than as a \"drawn boundary.\" The actual boundary it learns is a free-form curve.",r:[5,1,2,4]},
+ ]},
+];
+
+/* ---------- 화면 만들기 ---------- */
+const LBL=["Expressiveness","Interpretability","Ease of use","Current use"];
+function bars(r){return `<div class="bars">${r.map((v,i)=>`<div class="bar"><label>${LBL[i]}</label><div class="track">${[1,2,3,4,5].map(k=>`<i class="${k<=v?"on":""}"></i>`).join("")}</div><em>${v}/5</em></div>`).join("")}</div>`}
+let no=0;
+document.getElementById("groups").innerHTML=GROUPS.map(g=>`
+<section class="group" id="${g.id}"><div class="group-head"><h2>${g.t}</h2><p>${g.d}</p></div>
+<div class="cards">${g.items.map(n=>`
+<article class="card" data-task="${n.task.join(",")}">
+  <div class="card-top"><h3>${String(++no).padStart(2,"0")} · ${n.name}</h3><span class="abbr">${n.abbr}</span></div>
+  <div class="fig">${draw(n)}</div>
+  <div class="tags">${n.task.map(t=>`<i>${t}</i>`).join("")}</div>
+  <p>${n.what}</p>
+  <p class="analogy">${n.an}</p>
+  <p class="uses"><span>강점</span>${n.good}</p>
+  <p class="uses"><span>약점</span>${n.bad}</p>
+  ${n.hidden?`<div class="hidden-diff"><b>그림에 안 보이는 차이</b> · ${n.hidden}</div>`:""}
+  ${bars(n.r)}
+  ${fl3d(n)?`<a class="go3d" href="${LAB3D}floors/?f=${fl3d(n)}">3D 연구소 ${fl3d(n)}층에서 보기 →</a>`:""}
+</article>`).join("")}</div></section>`).join("");
+
+document.getElementById("navlinks").innerHTML=GROUPS.map(g=>`<a href="#${g.id}">${g.nav}</a>`).join("")+`<a href="#pick">Pick at a glance</a><a href="criteria.html">Selection criteria (appendix)</a>`;
+
+const sw=(inner)=>`<svg width="22" height="22" viewBox="0 0 22 22">${inner}</svg>`;
+document.getElementById("legend").innerHTML=[
+ [dot(11,11,"A",6),"Data point · Group A"],[dot(11,11,"B",6),"Group B"],[dot(11,11,"C",6),"Third cluster"],[dot(11,11,"U",6),"Unlabeled point"],
+ [dot(11,11,"N",6),"Points to watch"],[dot(11,11,"G",6),"Model components"],[ln(2,17,20,5),"Boundary drawn by the model"],[`<rect x="2" y="4" width="18" height="14" rx="2" fill="${C.B}" opacity=".3"/>`,"Region classified by the model"]
+].map(([s,t])=>`<div>${sw(s)}${t}</div>`).join("");
+
+/* 과제별 보기 */
+const TASKS=["All","Regression","Classification","Clustering","Dimensionality reduction","Anomaly Detection"];
+const fl=document.getElementById("filter");
+fl.innerHTML=`<span>Browse by task</span>`+TASKS.map((t,i)=>`<button type="button" aria-pressed="${i===0}" data-t="${t}">${t}</button>`).join("")+`<span class="count" id="count" aria-live="polite"></span>`;
+function apply(t){let n=0;
+  document.querySelectorAll(".card").forEach(c=>{const on=t==="All"||c.dataset.task.split(",").includes(t);c.hidden=!on;if(on)n++});
+  document.querySelectorAll("section.group").forEach(s=>{s.hidden=!s.querySelector(".card:not([hidden])")});
+  fl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.t===t)));
+  document.getElementById("count").textContent=`Showing ${n} / 27 models`}
+fl.addEventListener("click",e=>{const b=e.target.closest("button");if(b)apply(b.dataset.t)});
+apply("All");
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "criteria.html", "en": "criteria.en.html", "zh": "criteria.zh.html", "ja": "criteria.ja.html", "uz": "criteria.uz.html", "ru": "criteria.ru.html", "vi": "criteria.vi.html"}, "cur": "zh", "auto": true, "key": "machine_learning_model_a_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>别册 · 图鉴评分的判定标准</title>
+<meta name="description" content="机器学习图鉴、神经网络图鉴评分的判定标准与依据论文。包括面向普通人（高中生）的版本与面向教授者（讲师用）的版本，以及 80 条文献的书目核对记录。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#FFFFFF;--soft:#F5F7FA;--ink:#16212B;--muted:#5B6874;--line:#DDE3E9;--accent:#C2571A;--accent-soft:#FBEDE3;--blue:#1E55C8;--blue-soft:#E3EBFA;--purple:#6B4FC8;--purple-soft:#EEE9FB;--green:#2E7D4F;--green-soft:#E3F3E9;--warn:#B4630C;--warn-soft:#FBEEDD;--gray-soft:#EEF0F3;
+ --f-body:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;word-break:keep-all;overflow-wrap:anywhere;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.7}
+.wrap{max-width:980px;margin:0 auto;padding-block:36px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;line-height:1.3;margin:0;word-break:keep-all}
+h1{font-size:clamp(26px,5vw,40px);letter-spacing:-.02em}
+h2{font-size:22px;margin:56px 0 14px;padding-top:14px;border-top:2px solid var(--ink)}
+h3{font-size:17px;margin:28px 0 10px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--blue)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--accent)}
+.lede{color:var(--muted);max-width:66ch;margin-top:12px}
+.byline{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-top:8px}
+.status{display:inline-flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.status span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--warn-soft);color:var(--warn);font-weight:700}
+.status span.b{background:var(--gray-soft);color:var(--muted);font-weight:500}
+nav.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:12px;height:52px;padding-block:0}
+nav.top .logo{font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;white-space:nowrap}
+nav.top .logo b{color:var(--accent)}
+nav.top .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+nav.top .links::-webkit-scrollbar{display:none}
+nav.top .links a{flex:none;font-size:13px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:999px}
+nav.top .links a:hover{background:var(--soft);color:var(--ink)}
+/* 대화 */
+.talk{display:grid;gap:12px;margin:18px 0 22px;max-width:760px}
+.line{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start}
+.line.r{grid-template-columns:1fr 64px}
+.line.r .who{order:2}
+.who{text-align:center;font-size:11.5px;color:var(--muted);line-height:1.3}
+.who img{width:64px;height:64px;border-radius:14px;display:block;margin:0 auto 4px;background:var(--gray-soft);object-fit:cover}
+.who b{display:block;color:var(--ink);font-size:12px}
+.bubble{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px;position:relative;min-width:0}
+.bubble.moa{background:var(--accent-soft);border-color:#F2D3BE}
+.bubble.sia{background:var(--purple-soft);border-color:#DCD2F5}
+.bubble .e{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);display:block;margin-bottom:2px}
+/* 카드·표 */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.three>div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.three b{font-family:var(--f-mono);font-size:12px;color:var(--accent)}
+.three h3{margin:4px 0 6px;font-size:16px}
+.three p{font-size:14px;color:var(--muted);margin:0}
+.callout{background:var(--warn-soft);border-radius:12px;padding:14px 18px;margin:16px 0;max-width:760px}
+.callout p{margin:0}
+.notice{border-left:4px solid var(--accent);background:var(--soft);padding:14px 18px;border-radius:0 12px 12px 0;margin:16px 0;max-width:760px}
+.notice p{margin:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;color:var(--muted);font-weight:600;background:var(--soft);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--f-mono);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.chip{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.chip code{font-family:var(--f-mono);font-size:12px;color:var(--accent);margin-right:6px}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:11px;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.t-j{background:var(--blue-soft);color:var(--blue)}
+.t-n{background:var(--gray-soft);color:var(--muted)}
+.t-ok{background:var(--green-soft);color:var(--green)}
+.t-s{background:var(--warn-soft);color:var(--warn)}
+.t-x{background:#FBE4E4;color:#B3261E}
+.scale{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:12px 0}
+.scale div{padding:12px 14px;border-right:1px solid var(--line);font-size:14px}
+.scale div:last-child{border-right:0}
+.scale b{display:block;font-size:15px;margin-bottom:4px}
+.scale .bar{display:flex;gap:3px;margin-bottom:8px}
+.scale .bar i{height:7px;flex:1;border-radius:2px;background:var(--line)}
+.scale .bar i.on{background:var(--blue)}
+ol.steps{padding-left:20px;max-width:72ch}
+ol.steps li{margin-bottom:6px}
+/* 27종 */
+.model{border:1px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden}
+.model summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 14px}
+.model summary::-webkit-details-marker{display:none}
+.model summary:hover{background:var(--soft)}
+.model summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.model .no{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.model .nm{font-weight:700;min-width:0}
+.legacy{display:flex;gap:6px;align-items:center;font-family:var(--f-mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.legacy s{text-decoration:line-through;text-decoration-color:#B3261E;text-decoration-thickness:1.5px}
+.model .body{padding:4px 16px 14px;border-top:1px dashed var(--line)}
+.model .body table{min-width:0}
+.model .src{font-size:13.5px;margin:10px 0 6px}
+.model .guide{font-size:14px;background:var(--soft);border-radius:8px;padding:8px 12px;margin-top:8px}
+.model .guide b{color:var(--accent)}
+.filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.filter button{font:inherit;font-size:13px;padding:5px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+.filter button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.filter .cnt{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-left:auto}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-family:var(--f-mono);font-size:12.5px;line-height:1.6;overflow-x:auto;white-space:pre;max-width:760px}
+.refs li{margin-bottom:8px;font-size:14px;max-width:80ch}
+.refs small{color:var(--muted)}
+.next{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.next a{border:1px solid var(--line);border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:600;font-size:14px}
+footer{margin-top:36px;font-size:12.5px;color:var(--muted);max-width:80ch}
+@media (max-width:720px){.three,.scale{grid-template-columns:1fr}.scale div{border-right:0;border-bottom:1px solid var(--line)}.line,.line.r{grid-template-columns:52px 1fr}.line.r .who{order:0}.who img{width:52px;height:52px}.model summary{grid-template-columns:28px 1fr}.legacy{grid-column:2}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* 판 전환 */
+body[data-v="pub"] .v-ins,body[data-v="ins"] .v-pub{display:none!important}
+.vsw{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:#fff;flex:none}
+.vsw button{font:inherit;font-size:12.5px;border:0;background:none;color:var(--muted);padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.vsw button[aria-pressed="true"]{background:var(--ink);color:#fff;font-weight:700}
+.vsw button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.vpick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 6px}
+.vpick button{font:inherit;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;cursor:pointer;color:var(--ink)}
+.vpick button b{display:block;font-size:16px;margin-bottom:2px}
+.vpick button span{font-size:13.5px;color:var(--muted)}
+.vpick button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.vpick button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.lp{border:1px dashed var(--purple);background:var(--purple-soft);border-radius:12px;padding:12px 16px;margin:14px 0;max-width:760px;font-size:14.5px}
+.lp b.h{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;color:var(--purple);display:block;margin-bottom:2px}
+.lp p{margin:0 0 6px}.lp p:last-child{margin:0}
+.analogy{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.analogy>div{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.analogy b{font-size:15px}
+.analogy p{font-size:14.5px;color:var(--muted);margin:6px 0 0}
+.axis4{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+.axis4>div{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.axis4 h3{margin:0 0 4px;font-size:16px}
+.axis4 p{font-size:14.5px;margin:0 0 6px}
+.axis4 small{color:var(--muted);font-size:13px;display:block}
+.grid27{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin:14px 0}
+.mc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.mc .t{display:flex;gap:8px;align-items:baseline}
+.mc .t span{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.mc .t b{font-size:15.5px}
+.mc p{margin:0;font-size:14px}
+.mbars{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:12px;color:var(--muted);align-items:center}
+.mbars .cells{display:flex;gap:2px}
+.mbars .cells i{width:14px;height:6px;border-radius:2px;background:var(--line)}
+.mbars .cells i.on{background:var(--accent)}
+.mc .ref{font-size:13px;border-top:1px dashed var(--line);padding-top:6px}
+.mc .ref .tag{margin-right:4px}
+.dlrow{display:grid;grid-template-columns:30px 1fr;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.dlrow .no{font-family:var(--f-mono);font-size:12px;color:var(--muted);padding-top:2px}
+.dlrow b{font-size:15px}
+.dlrow .k{color:var(--muted);font-size:12.5px;margin-left:4px}
+.dlrow p{margin:2px 0}
+.dlrow .ref{font-size:13px;color:var(--muted)}
+.stat4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stat4 div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat4 b{display:block;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat4 span{font-size:13px;color:var(--muted)}
+.stat4 .ok b{color:var(--green)}.stat4 .wa b{color:var(--warn)}.stat4 .fx b{color:#B3261E}
+.fixlist li{margin-bottom:8px;font-size:14.5px;max-width:80ch}
+.try li{margin-bottom:10px;max-width:72ch}
+.try details{margin-top:4px;font-size:14px}
+.try summary{cursor:pointer;color:var(--blue)}
+.bibg h3{margin-top:22px}
+.bibg ol{padding-left:20px}
+.bibg li{font-size:14px;margin-bottom:7px;max-width:84ch}
+table.vt{min-width:760px}
+table.vt td{font-size:13.5px}
+table.vt td.c{white-space:nowrap}
+.plan td:first-child{white-space:nowrap;font-family:var(--f-mono);font-size:12.5px}
+.faq details{border:1px solid var(--line);border-radius:12px;margin:8px 0;max-width:820px}
+.faq summary{cursor:pointer;padding:10px 14px;font-weight:700;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q. ";color:var(--accent);font-family:var(--f-mono)}
+.faq details>div{padding:0 14px 12px;font-size:14.5px}
+.faq details>div p{margin:0 0 6px}
+@media (max-width:720px){.vpick,.analogy,.axis4{grid-template-columns:1fr}.stat4{grid-template-columns:1fr 1fr}nav.top .logo{display:none}}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="别册 · 图鉴评分的判定标准">
+<meta name="dc.title" content="别册 · 图鉴评分的判定标准">
+<meta name="dc.date" content="2026-11-24">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="机器学习模型图鉴 · M-Robo">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="criteria.html"><link rel="alternate" hreflang="en" href="criteria.en.html"><link rel="alternate" hreflang="zh-CN" href="criteria.zh.html"><link rel="alternate" hreflang="ja" href="criteria.ja.html"><link rel="alternate" hreflang="uz" href="criteria.uz.html"><link rel="alternate" hreflang="ru" href="criteria.ru.html"><link rel="alternate" hreflang="vi" href="criteria.vi.html"><link rel="alternate" hreflang="x-default" href="criteria.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body data-v="pub">
+<nav class="top" aria-label="前往此页"><div class="wrap"><a class="logo" href="#top">图鉴别册 <b>· 判定标准</b></a>
+<div class="links v-pub"><a href="#p-what">何为评分</a><a href="#p-bars">读懂条形</a><a href="#p-rule">三项约定</a><a href="#p-ml">机器学习 27</a><a href="#p-dl">神经网络 42</a><a href="#p-check">出处核对</a><a href="#p-try">动手试试</a><a href="#sources">出处列表</a></div>
+<div class="links v-ins"><a href="#layers">三层</a><a href="#unit">评估单元</a><a href="#check">检查表</a><a href="#axes">各轴标准</a><a href="#state">依据状态</a><a href="#ml27">ML 27</a><a href="#dl42">NN 42</a><a href="#verify">核对流程</a><a href="#faq">常见问题</a><a href="#plan">教案</a><a href="#sources">引文核对</a></div>
+<div class="vsw" role="group" aria-label="选择说明版本"><button type="button" data-v="pub" aria-pressed="true">普通人</button><button type="button" data-v="ins" aria-pressed="false">教授者</button></div>
+</div></nav>
+
+<div class="wrap" id="top">
+<header>
+  <div class="eyebrow">别册 · 机器学习模型图鉴 · 神经网络结构图鉴</div>
+  <h1>评分是怎么定的 —— 图鉴的判定标准</h1>
+  <p class="lede">两本图鉴的卡片下方都有评分条。本别册记录了这些评分依据什么规则制定、依据了哪些论文与研究，以及这些出处是否真实存在——逐一核对后的记录。</p>
+  <div class="byline">撰文 · 安相善（M-Robo 公司 CEO） · 出处核对日期 2026-11-15 · 核对 80 条出处</div>
+  <div class="status"><span>教育用评分量表草案 v0.2</span><span>非已验证的标准</span><span class="b">图鉴正文的评分尚未改动</span></div>
+  <div class="vpick" role="group" aria-label="选择说明版本">
+    <button type="button" data-v="pub" aria-pressed="true"><b>普通人版</b><span>高中生视角。用比喻与对话说明如何读懂评分、评分的出发点研究，以及如何核对出处。</span></button>
+    <button type="button" data-v="ins" aria-pressed="false"><b>教授者版</b><span>讲师用。包括完整的量表定义、授课要点、常见问题、50 分钟教案，以及逐条引文的核对记录。</span></button>
+  </div>
+</header>
+
+<!-- ============================ 일반인 판 ============================ -->
+<main class="v-pub">
+<div class="talk">
+  <div class="line"><div class="who"><img src="assets/chars/moa_E08.webp" alt="Moa 讲解表情" width="64" height="64"><b>Moa</b>实习生2</div><div class="bubble moa"><span class="e">E08 · 讲解</span>你好！我是负责机器学习图鉴的实习生2 Moa。我来简单讲讲卡片下方的评分条是从哪里来的。</div></div>
+  <div class="line r"><div class="who"><img src="assets/chars/x2_E04.webp" alt="X2 惊讶表情" width="64" height="64"><b>X2</b>旁听者</div><div class="bubble"><span class="e">E04 · 惊讶</span>那个分数，不是写在有名的论文里的吗？</div></div>
+  <div class="line"><div class="who"><img src="assets/chars/sia_E09.webp" alt="Sia 思考表情" width="64" height="64"><b>Sia</b>实习生1</div><div class="bubble sia"><span class="e">E09 · 思考</span>论文告诉我们模型<b>具有什么性质</b>。而把这些性质换算成 1～5 分，是依据我们制定的规则所做的判断。</div></div>
+</div>
+
+<h2 id="p-what">1. 评分是“判断”，不是“成分表”</h2>
+<p>零食包装上有两类信息：一是用仪器测出的营养成分表，二是朋友打的口味评分。图鉴的条形更接近<b>口味评分</b>那一类。不过我们不是随意打分，而是采用同一套规则，并留下了依据。</p>
+<div class="analogy">
+  <div><b>📄 论文告诉我们的（事实）</b><p>例如“Lasso 会把部分系数精确地变为 0”（Tibshirani, 1996），即模型实际具有的性质。</p></div>
+  <div><b>⭐ 图鉴给出的（判断）</b><p>依据这些性质，由我们按规则打出的分数，比如“对初学者来说比较容易解释，给 4 分”。</p></div>
+</div>
+<div class="notice"><p>所以如果说“论文认证的 5 分”，那是错的。准确的说法是 <b>“参考论文事实、依据规则给出的教育用分数”</b>。</p></div>
+
+<h2 id="p-bars">2. 如何读懂四条评分条</h2>
+<div class="axis4">
+  <div><h3>表达能力</h3><p>能描画多复杂的形状？</p><small>只能画直线的模型得分低，能画出弯曲边界的模型得分高。<b>得分高并不代表更准确。</b></small></div>
+  <div><h3>可解释性</h3><p>人能否亲自跟着算出结果？</p><small>浅层决策树由“年龄是否在 30 岁以上？→ 是”之类的几个问题组成，容易跟着走。合并几百棵树的模型则很难。</small></div>
+  <div><h3>易用性</h3><p>要让它正常运转，要费多少功夫？</p><small>即使一行代码就能运行，但若需要缩放数值、选择设置等隐藏的准备工作，就会扣分。</small></div>
+  <div><h3>当前应用度</h3><p>现在实际被用到什么程度？</p><small><b>尚未统计（未测量）。</b>条形上画的那道横线正是为此。</small></div>
+</div>
+<h3>表达能力只用三格</h3>
+<div class="scale">
+  <div><div class="bar"><i class="on"></i><i></i><i></i><i></i><i></i></div><b>直线</b>线性回归、逻辑回归等直线边界</div>
+  <div><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><b>受限曲线</b>能画曲线但约束较大。浅层树、kNN</div>
+  <div><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><b>灵活的曲线</b>调大之后，连复杂的形状也能拟合。提升树（boosting）、神经网络</div>
+</div>
+<div class="talk">
+  <div class="line r"><div class="who"><img src="assets/chars/x1_E15.webp" alt="X1 慌张表情" width="64" height="64"><b>X1</b>旁听者</div><div class="bubble"><span class="e">E15 · 慌张</span>逻辑回归用的不是 S 形曲线吗？那不是曲线吗？</div></div>
+  <div class="line"><div class="who"><img src="assets/chars/sia_E07.webp" alt="Sia 解释表情" width="64" height="64"><b>Sia</b>实习生1</div><div class="bubble sia"><span class="e">E07 · 解释</span>S 形曲线只负责把分数转换成概率。区分两类的<b>边界线</b>仍然是直线。所以它和线性回归属于同一格。</div></div>
+  <div class="line r"><div class="who"><img src="assets/chars/x3_E09.webp" alt="X3 思考表情" width="64" height="64"><b>X3</b>旁听者</div><div class="bubble"><span class="e">E09 · 思考</span>应用度不就是数 GitHub 的星标数或下载量吗？</div></div>
+  <div class="line"><div class="who"><img src="assets/chars/sia_E07.webp" alt="Sia 解释表情" width="64" height="64"><b>Sia</b>实习生1</div><div class="bubble sia"><span class="e">E07 · 解释</span>星标更像人气投票。老牌的基础模型反而会被少算，作业和练习代码却会被多算。已有研究指出，把 GitHub 数据用于研究时存在这样的陷阱（Kalliamvakou 等, 2014）。</div></div>
+  <div class="line"><div class="who"><img src="assets/chars/moa_E25.webp" alt="Moa 嘿嘿表情" width="64" height="64"><b>Moa</b>实习生2</div><div class="bubble moa"><span class="e">E25 · 嘿嘿</span>所以我们坦白地写了“还没统计”。嘿嘿。</div></div>
+</div>
+
+<h2 id="p-rule">3. 打分时遵守的三项约定</h2>
+<ol class="steps">
+<li><b>先确定评估的对象。</b>同样叫“决策树”，深度 3 的和深度 30 的可解释性完全不同。因此要先写明规模、设置与使用者。</li>
+<li><b>不要把检查项的个数加起来算分。</b>“能画曲线吗？变量能相互混合吗？能表现急剧变化吗？”这些其实是相近的能力，数个数会把同一性质重复计算。</li>
+<li><b>分数旁边要附上状态。</b>分开标明是“作者判断”还是“未测量”。出处多并不会让分数变高。</li>
+</ol>
+<div class="talk">
+  <div class="line"><div class="who"><img src="assets/chars/moa_E25_playful.webp" alt="Moa 嘿嘿（淘气）表情" width="64" height="64"><b>Moa</b>实习生2</div><div class="bubble moa"><span class="e">E25 · 嘿嘿（淘气）</span>四个检查项里数“是”的个数再加 1，不就刚好能得到 1～5 分吗……行不通吧？嘿嘿。</div></div>
+  <div class="line"><div class="who"><img src="assets/chars/sia_E25_shy.webp" alt="Sia 嘿嘿（害羞）表情" width="64" height="64"><b>Sia</b>实习生1</div><div class="bubble sia"><span class="e">E25 · 嘿嘿（害羞）</span>对，而且说实话，我找不到能区分表达能力 4 分和 5 分的确切依据。所以我们只用 1、3、5 三格。嘿嘿。</div></div>
+</div>
+
+<h2 id="p-ml">4. 机器学习 27 种 —— 出发点研究</h2>
+<p>每张卡片都附有通俗说明、当前的条形分数，以及该模型的<b>出发点研究</b>。标签的含义如下。</p>
+<div class="chips">
+  <span class="chip"><code>原始文献</code>首次提出该方法的论文</span>
+  <span class="chip"><code>代表性研究</code>并非最初提出，但阐明性质的重要论文</span>
+  <span class="chip"><code>教科书</code>起源久远，已连接到标准教科书</span>
+  <span class="chip"><code>✓</code>书目已核对 · <code>⚠</code>部分需注意</span>
+</div>
+<div class="talk">
+  <div class="line"><div class="who"><img src="assets/chars/moa_E19_eyes.webp" alt="Moa 眨眼表情" width="64" height="64"><b>Moa</b>实习生2</div><div class="bubble moa"><span class="e">E19 · 眨眼</span>我负责的 27 种！从 1901 年的论文一直连到 2018 年的论文，都串起来了。</div></div>
+</div>
+<div class="grid27" id="pubML"></div>
+
+<h2 id="p-dl">5. 神经网络 42 项 —— 出发点研究</h2>
+<div class="talk">
+  <div class="line r"><div class="who"><img src="assets/chars/x1_E04.webp" alt="X1 惊讶表情" width="64" height="64"><b>X1</b>旁听者</div><div class="bubble"><span class="e">E04 · 惊讶</span>42 个全都是深度学习？</div></div>
+  <div class="line"><div class="who"><img src="assets/chars/sia_E10.webp" alt="Sia 确认表情" width="64" height="64"><b>Sia</b>实习生1</div><div class="bubble sia"><span class="e">E10 · 确认</span>不是。里面还有 SVM 和马尔可夫链，所以我们不称之为“深度学习 42 种”。从 1958 年的感知机，一直到 2024 年的果蝇脑模型都有。</div></div>
+</div>
+<div id="pubDL"></div>
+
+<h2 id="p-check">6. 出处是真的吗？你们是怎么核对的？</h2>
+<p>AI 生成的内容看似合理，但有时会<b>编造实际上并不存在的论文标题或 DOI（类似论文的身份证号的唯一地址）</b>，这叫作幻觉（hallucination）。因此，我们对本别册中的 80 条出处逐一检索，核对作者、标题、年份、期刊、页码、DOI 是否与出版社或学术索引页面一致（2026-11-15）。</p>
+<div class="stat4"><div><b>80</b><span>已核对的出处</span></div><div class="ok"><b>73</b><span>一致</span></div><div class="wa"><b>4</b><span>仅部分确认（注意）</span></div><div class="fx"><b>3</b><span>已修正错误之处</span></div></div>
+<div class="talk">
+  <div class="line r"><div class="who"><img src="assets/chars/x2_E15.webp" alt="X2 慌张表情" width="64" height="64"><b>X2</b>旁听者</div><div class="bubble"><span class="e">E15 · 慌张</span>AI 会编造不存在的论文？那这里写的也可能是假的吧？</div></div>
+  <div class="line"><div class="who"><img src="assets/chars/sia_E25.webp" alt="Sia 嘿嘿表情" width="64" height="64"><b>Sia</b>实习生1</div><div class="bubble sia"><span class="e">E25 · 嘿嘿</span>所以我们去核对了。说实话，这次在我们的资料里也有一个 DOI 无法确认，已经换成正确的了……嘿嘿。</div></div>
+  <div class="line"><div class="who"><img src="assets/chars/moa_E07.webp" alt="Moa 解释表情" width="64" height="64"><b>Moa</b>实习生2</div><div class="bubble moa"><span class="e">E07 · 解释</span>修正过的地方，以及尚未完全确认的地方，我们都在下面完整写出，没有隐瞒。你也可以直接点击链接自己确认！</div></div>
+</div>
+<h3>已修正之处与需注意之处</h3>
+<ul class="fixlist" id="pubFix"></ul>
+<div class="callout"><p><b>已确认的范围</b>· 确认了论文确实存在，书目信息也正确。但我们并没有从头到尾通读全文、逐一验证所有内容。</p></div>
+
+<h2 id="p-try">7. 动手试试</h2>
+<ol class="try">
+<li><b>出处侦探</b>· 从下方的出处列表中挑一条，点开链接。确认标题、作者、年份是否与本页所写一致。</li>
+<li><b>对比评分</b>· 请和朋友分别给决策树（深度 3）、k-均值、逻辑回归的“可解释性”打 1～5 分，然后比较。关键在于讨论为什么分数会不同。
+<details><summary>值得思考的地方</summary><p>如果两人给出的分数不同，很可能是因为你们分别定了不同的标准：“以谁为基准算简单”“把模型大小设为多少”。这正是第 3 节第一项约定存在的原因。</p></details></li>
+<li><b>对还是错？</b>· “表达能力打 5 分，准确率就一定最高。”
+<details><summary>查看答案</summary><p>错。表达能力只是能画出的形状范围。数据少的时候，复杂模型反而可能只是背下练习题，遇到新题就答错（过拟合）。</p></details></li>
+</ol>
+<div class="talk">
+  <div class="line r"><div class="who"><img src="assets/chars/x3_E01.webp" alt="X3 开心表情" width="64" height="64"><b>X3</b>旁听者</div><div class="bubble"><span class="e">E01 · 开心</span>现在看条形就能区分“这是判断”和“这还没统计”了！</div></div>
+  <div class="line"><div class="who"><img src="assets/chars/moa_E16.webp" alt="Moa 得意表情" width="64" height="64"><b>Moa</b>实习生2</div><div class="bubble moa"><span class="e">E16 · 得意</span>把依据到哪里为止直接展示出来，才能让图鉴更可信！</div></div>
+</div>
+</main>
+
+<!-- ============================ 교수자 판 ============================ -->
+<main class="v-ins">
+<div class="lp"><b class="h">教授者版说明</b><p>本版收录了量表 v0.2 的全部定义，并在每节后附上<b>授课要点</b>。第 10 节是常见问题，第 11 节是 50 分钟教案，末尾是 80 条引文的核对记录。建议给学生看时搭配普通人版一起使用。</p></div>
+<div class="talk">
+  <div class="line"><div class="who"><img src="assets/chars/moa_E08.webp" alt="Moa 讲解表情" width="64" height="64"><b>Moa</b>实习生2</div><div class="bubble moa"><span class="e">E08 · 讲解</span>这里整理了卡片下方四条评分条的分数从何而来，方便直接用于授课。</div></div>
+  <div class="line r"><div class="who"><img src="assets/chars/x2_E04.webp" alt="X2 惊讶表情" width="64" height="64"><b>X2</b>旁听者</div><div class="bubble"><span class="e">E04 · 惊讶</span>论文上不是写着“线性回归可解释性 5 分”吗？</div></div>
+  <div class="line"><div class="who"><img src="assets/chars/sia_E09.webp" alt="Sia 思考表情" width="64" height="64"><b>Sia</b>实习生1</div><div class="bubble sia"><span class="e">E09 · 思考</span>没有这样的论文。论文只告诉我们模型的<b>性质</b>。把性质换算成分数，是我们的判断。</div></div>
+</div>
+
+<h2 id="layers">1. 区分事实、定义、等级三层</h2>
+<p>图鉴中的每一个评分都叠加了性质不同的三层。文献主要支持的是第一层。</p>
+<div class="three">
+  <div><b>第一层 · 事实</b><h3>文献与官方实现所说的内容</h3><p>“该实现支持缺失值”“使用线性评分函数”“原论文的某个实验中，残差连接有助于优化”。</p></div>
+  <div><b>第二层 · 操作性定义</b><h3>在什么条件下测量什么</h3><p>规定由谁（初学者）、在什么任务、以什么模型规模来判断“可解释性”的规则。</p></div>
+  <div><b>第三层 · 等级</b><h3>作者的教育用判断</h3><p>把第二层的规则应用于第一层的事实后得出的分数。需要独立审阅与用户验证。</p></div>
+</div>
+<div class="notice"><p>评分是<b>“参考文献事实、用自定义量表给出的教育用等级”</b>，而不是<b>“论文认证的 5 分”</b>。在构建综合指标时需要考虑概念、权重、汇总与敏感性的方法论[R1]我们有所参考，但这并不意味着该机构认可本图鉴的评分。</p></div>
+<div class="lp"><b class="h">授课要点</b><p>若先讲清三层的区别，之后对评分的分歧就能归结为“是事实的差异、定义的差异，还是判断的差异”。</p><p>典型误解：“引用了论文，所以分数就被认证了。”引用只支持第一层（事实）。</p></div>
+
+<h2 id="unit">2. 评估单元 —— 先固定评估的对象</h2>
+<p>仅凭“线性回归”这个名字无法确定评估对象。因为是否使用原始变量，或是否加入多项式项，表达能力会不同。打分之前要先写下下表项目。</p>
+<div class="tbl"><table>
+<thead><tr><th>项目</th><th>记录规则</th></tr></thead><tbody>
+<tr><td>任务类别</td><td>表格 回归·分类 / 聚类 / 降维 / 异常检测 / 图像 / 序列 / 生成 / 神经模拟</td></tr>
+<tr><td>输入表示</td><td>区分原始变量的线性回归与多项式基线性回归，以及线性 SVM 与 RBF 核 SVM</td></tr>
+<tr><td>规模</td><td>样本数、特征数，树的深度与棵数，层数与宽度，输入长度与分辨率</td></tr>
+<tr><td>使用方式</td><td>从零训练 / 微调 / 预训练模型推理</td></tr>
+<tr><td>实现</td><td>库、版本、估计器、选项、提交</td></tr>
+<tr><td>预算</td><td>调参次数与时间，硬件、精度、batch、随机种子</td></tr>
+<tr><td>用户</td><td>初学者 / 建模实务者 / 领域专家</td></tr>
+<tr><td>证据类型</td><td>理论 / 原始论文 / 官方文档 / 复现实验 / 作者判断</td></tr>
+</tbody></table></div>
+<div class="callout"><p>任务类别不同的模型不要排成一列。聚类模型的表达能力与分类器的表达能力无法用同一把尺子衡量。也不要把机器学习的 4 个轴、神经网络的 3 个轴、机器人对战 RPG 的数值平均成总分。</p></div>
+
+<h2 id="check">3. 检查表 —— 不加总，只记录</h2>
+<div class="talk">
+  <div class="line"><div class="who"><img src="assets/chars/moa_E25_playful.webp" alt="Moa 嘿嘿（淘气）表情" width="64" height="64"><b>Moa</b>实习生2</div><div class="bubble moa"><span class="e">E25 · 嘿嘿（淘气）</span>设计四个问题，每个“是”加 1 分，就能干净利落地得到 1～5 分，对吧？……行不通吧？嘿嘿。</div></div>
+  <div class="line"><div class="who"><img src="assets/chars/sia_E07.webp" alt="Sia 解释表情" width="64" height="64"><b>Sia</b>实习生1</div><div class="bubble sia"><span class="e">E07 · 解释</span>这个方法已经被我们放弃了。“非线性”“交互作用”“表现急剧变化”“复杂度增加”并不是彼此独立的能力，同一性质会被计入多次。这样一来，像树模型这样的特定模型族就会自动占便宜。</div></div>
+  <div class="line r"><div class="who"><img src="assets/chars/x3_E15.webp" alt="X3 慌张表情" width="64" height="64"><b>X3</b>旁听者</div><div class="bubble"><span class="e">E15 · 慌张</span>那如果把“不适用”算成“否”，岂不是会被冤枉扣分？</div></div>
+</div>
+<p>问题只作为<b>辅助检查表</b>。答案用五种值存储，不自动相加。选择加权和汇总方式时，需要说明这些选择及其敏感性，这是依据一般原则[R1]的设计。</p>
+<div class="chips">
+  <span class="chip"><code>支持</code>具有该性质</span>
+  <span class="chip"><code>有条件</code>取决于设置或变体</span>
+  <span class="chip"><code>不支持</code>不具有该性质</span>
+  <span class="chip"><code>不适用</code>问题与该模型不相关</span>
+  <span class="chip"><code>未确认</code>尚未确认</span>
+</div>
+<p>例如，“能否不经处理直接接受分类变量与缺失值”把两种功能混在一个问题里，因此要拆成两个问题。</p>
+<div class="lp"><b class="h">授课要点</b><p>让学生亲自套用加总公式，就会立刻发现重复计算。对决策树套用四个问题，全部都会答“是”，于是自动得到 5 分；但这四个问题实际上问的是同一种能力（空间划分）。</p></div>
+
+<h2 id="axes">4. 各轴的判定标准</h2>
+<h3>4-1. 表达能力 —— 分为三个区间</h3>
+<p>在设定的输入、模型族与规模下，<b>能够表示的函数或结构的范围</b>。这与学习是否顺利、准确率是否高、新数据上是否表现良好，是不同的问题。</p>
+<div class="scale">
+  <div><div class="bar"><i class="on"></i><i></i><i></i><i></i><i></i></div><b>线性</b>对原始变量的直线、平面边界。线性回归、逻辑回归、LDA、线性 SVM</div>
+  <div><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><b>受限非线性</b>能生成曲线，但结构约束较强。浅层树、kNN、朴素贝叶斯等（必须标注条件）</div>
+  <div><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><b>灵活非线性</b>规模增大后可容纳复杂结构。Boosting、核 SVM、多层感知机等</div>
+</div>
+<div class="talk">
+  <div class="line"><div class="who"><img src="assets/chars/sia_E25_shy.webp" alt="Sia 嘿嘿（害羞）表情" width="64" height="64"><b>Sia</b>实习生1</div><div class="bubble sia"><span class="e">E25 · 嘿嘿（害羞）</span>说实话……我也找不到能区分 4 分和 5 分的理论或实验。嘿嘿。</div></div>
+  <div class="line"><div class="who"><img src="assets/chars/moa_E07.webp" alt="Moa 解释表情" width="64" height="64"><b>Moa</b>实习生2</div><div class="bubble moa"><span class="e">E07 · 解释</span>所以我们的方案是保留 5 格的条形，但<b>只用 1、3、5 格</b>。没有依据的格子就留空。这样，画同样直线的线性回归（1）与逻辑回归（2）就不会得到不同的分数。</div></div>
+</div>
+<ul>
+<li>逻辑回归的 S 形函数只是把输出转换为概率，决策边界仍然是直线。因此，我们不会因此给它比线性回归更高的表达能力分。</li>
+<li>通用逼近定理[Hornik 等, 1989]是一个“只要足够大就可能”的存在性定理，并不是给所有规模的神经网络都打最高分的依据。</li>
+<li>表达能力高，并不能推出实际准确率高的结论。</li>
+</ul>
+<div class="lp"><b class="h">授课要点</b><p>把“可表示（存在）”、“可学习（能找到）”、“泛化（在新数据上正确）”三者分到三个格子里，在黑板上写下来，大多数关于表达能力的误解就能理清。</p></div>
+
+<h3>4-2. 可解释性 —— 初学者能否亲自跟上</h3>
+<p>我们将其定义为：初学者<b>不借助工具</b>，直接跟上模型结构与单个预测的负担。需要分别考察：能否追踪完整计算、组成部分是否有意义、学习过程是否透明[R2 §3.1–3.2, §4.1]。不能因为名字叫“线性”，就认为包含几百个变量的模型也容易。</p>
+<div class="tbl"><table><thead><tr><th>等级</th><th>在该用户与任务中的含义</th></tr></thead><tbody>
+<tr><td class="n">5</td><td>能够直接说明所设定的小型模型的全部规则、组成部分与预测</td></tr>
+<tr><td class="n">4</td><td>大体上能直接说明核心结构与预测，但部分变换或条件需要理解</td></tr>
+<tr><td class="n">3</td><td>能理解单个预测或部分组成部分，但整体结构有一定负担</td></tr>
+<tr><td class="n">2</td><td>能讲清原理，但要跟上实际预测需要大量辅助</td></tr>
+<tr><td class="n">1</td><td>完整规则与具体计算都很难直接跟上</td></tr>
+</tbody></table></div>
+<p>这是未经验证的有序标准。5 分并不意味着比 1 分容易 5 倍。能否使用 SHAP 之类的事后解释工具，应作为单独的项目记录，不会因此自动提高直接可解释性的分数。由于我们没有进行人体实验（预测跟读、查找错误、预测输入改变后的结果等），因此目前的等级是<b>结构性代理指标评估</b>[R3 §3]。</p>
+<div class="lp"><b class="h">授课要点</b><p>Lipton[R2]区分了“透明性”（能否在脑中模拟整个模型、每个组成部分是否有意义、学习算法是否透明）与“事后解释”。图鉴的可解释性只涉及前者，即透明性。Doshi-Velez 与 Kim[R3]的三类评估（应用级、人类级、功能级）中，目前的等级属于无人体实验的功能级代理指标。</p></div>
+
+<h3>4-3. 易用性 —— 搭建正确训练流程的负担</h3>
+<p>在既定实现与数据下，搭建正确训练流程的负担。它不是准确率或速度本身。需要分别记录：预处理、敏感设置与失败诊断、资源管理、安装与可复现性。</p>
+<div class="tbl"><table><thead><tr><th>等级</th><th>条件性含义</th></tr></thead><tbody>
+<tr><td class="n">5</td><td>在设定的条件下，初学者能从基础示例开始，失败原因也容易排查</td></tr>
+<tr><td class="n">4</td><td>可以从标准流程开始，每个模型的设置与诊断只需少量处理</td></tr>
+<tr><td class="n">3</td><td>除标准验证外，还需单独学习每个模型的设置与注意事项</td></tr>
+<tr><td class="n">2</td><td>存在多个敏感设置或诊断项，或需要大量资源管理</td></tr>
+<tr><td class="n">1</td><td>必须具备专业的数值或系统知识，或需要复杂的设计</td></tr>
+</tbody></table></div>
+<div class="talk">
+  <div class="line r"><div class="who"><img src="assets/chars/x1_E15.webp" alt="X1 慌张表情" width="64" height="64"><b>X1</b>旁听者</div><div class="bubble"><span class="e">E15 · 慌张</span>一行代码就能跑起来，不就是 5 分吗？</div></div>
+  <div class="line"><div class="who"><img src="assets/chars/moa_E09.webp" alt="Moa 思考表情" width="64" height="64"><b>Moa</b>实习生2</div><div class="bubble moa"><span class="e">E09 · 思考</span>即使一行就能运行，背后也有隐藏的负担。朴素贝叶斯需要选择分布假设，线性回归需要检查缺失值、多重共线性和异常值，kNN 则需要确定距离与数值缩放。所以我们不会因为“一行 API”就给 5 分。</div></div>
+</div>
+
+<h3>4-4. 学习稳定性 —— 神经网络图鉴专用</h3>
+<p>数值发散、在规定预算内无法收敛、不同初始值导致的性能差异，以及对设置值的敏感性，是性质不同的现象。应预先确定失败标准，在相同划分与预算下运行多个随机种子，并分别记录失败比例、性能与时间的分布。未做实验的项目，应写作“在原论文条件下报告稳定”或“未测量”。深度强化学习的可复现性讨论[R4]说明了为什么要记录条件与重复次数，但它并不是验证过所有神经网络稳定性的资料。循环神经网络中的“稳定动力学”与学习“稳定收敛”是不同的概念，我们不会将二者混为一谈。</p>
+
+<h3>4-5. 当前应用度 —— 目前未测量</h3>
+<div class="callout"><p><b>仅凭现有的资料，无法为 2026 年的实际产业使用率重新打分。</b>因此，两本图鉴的应用度都记为<b>未测量</b>。目前卡片上显示的应用度条形只是作为“定性初稿、未收集统计”的数值保存着。</p></div>
+<div class="talk">
+  <div class="line r"><div class="who"><img src="assets/chars/x3_E09.webp" alt="X3 思考表情" width="64" height="64"><b>X3</b>旁听者</div><div class="bubble"><span class="e">E09 · 思考</span>数下载量或 GitHub 星标数不就行了吗？</div></div>
+  <div class="line"><div class="who"><img src="assets/chars/sia_E07.webp" alt="Sia 解释表情" width="64" height="64"><b>Sia</b>实习生1</div><div class="bubble sia"><span class="e">E07 · 解释</span>下载量、引用数、星标数、提问数都不能代替使用率。线性回归这类已经成熟很久的模型，活跃度反而被低估；而练习代码则远远多于实际工作中的使用。</div></div>
+  <div class="line r"><div class="who"><img src="assets/chars/x2_E15.webp" alt="X2 慌张表情" width="64" height="64"><b>X2</b>旁听者</div><div class="bubble"><span class="e">E15 · 慌张</span>呃……那就没有任何能数的东西了吗？</div></div>
+  <div class="line"><div class="who"><img src="assets/chars/moa_E08.webp" alt="Moa 讲解表情" width="64" height="64"><b>Moa</b>实习生2</div><div class="bubble moa"><span class="e">E08 · 讲解</span>还是可以数的。只是不能称为“产业使用率”，而要命名为<b>公开代码的观测频次</b>，并公开以下所有条件。</div></div>
+</div>
+<ul>
+<li>将总体限定为可检索的公开 Python 仓库在特定时期的快照。</li>
+<li>以独立项目为单位计数，并事先约定如何处理 fork、镜像、教程、机器人与生成代码。</li>
+<li>区分导入（import）、对象创建、fit/predict 调用，并记录被包装函数或动态调用遗漏的情况。</li>
+<li>预先固定模型别名与库列表，手动检查样本，记录误判与漏判。</li>
+<li>公开分母、检索式、检索范围、采集日期与排除数量。</li>
+</ul>
+<p>将 GitHub 用作研究数据时需要考虑仓库特征与样本偏差的陷阱[R5]，是这一注意事项的依据。提问数应单独作为“关注度与问题出现的指标”展示，不要直接与代码频次平均。未测量的值不要用最低分或中间分填补。</p>
+<div class="lp"><b class="h">授课要点</b><p>Kalliamvakou 等[R5]在摘要中指出，许多 GitHub 项目是个人用途且不活跃，并且被认为已合并的拉取请求中，相当一部分实际上并未合并，这些都是需要注意的陷阱。它很适合用来打破“有数字就等于测量”的直觉。</p></div>
+
+<h2 id="state">5. 依据状态 —— 与分数分开标注的标签</h2>
+<p>在分数旁边单独标注该分数处于什么状态。出处多并不会使分数提高。</p>
+<div class="tbl"><table><thead><tr><th>标签</th><th>含义</th><th>当前使用处</th></tr></thead><tbody>
+<tr><td><span class="tag t-j">author-judgment</span></td><td>教育用作者判断</td><td>表达能力、可解释性、易用性（机器学习）、表达能力、学习稳定性（神经网络）</td></tr>
+<tr><td><span class="tag t-ok">measured</span></td><td>有条件的实测</td><td>尚无</td></tr>
+<tr><td><span class="tag t-s">provisional</span></td><td>审议中</td><td>附有重新判定指南的项目</td></tr>
+<tr><td><span class="tag t-n">not-measured</span></td><td>未测量</td><td>两本图鉴的当前应用度全部</td></tr>
+<tr><td><span class="tag t-n">not-applicable</span></td><td>不适用</td><td>例如：对马尔可夫链使用反向传播稳定性指标</td></tr>
+</tbody></table></div>
+
+<h2 id="ml27">6. 机器学习图鉴 27 种 —— 各卡片的依据</h2>
+<p>将图鉴原文（<a href="https://github.com/adminmrobo/machine_learning_model_atlas/blob/1c759312224b5aa167a5f9e321326811859b4e24/index.html">固定提交 1c75931</a>）中的分数原样移入，并附上各轴的依据与局限。顺序为<b>表达能力 / 可解释性 / 易用性 / 当前应用度</b>，没有打新分。应用度的值上划有横线，表示因依据未经确认而归为未测量。</p>
+<p style="font-size:13.5px;color:var(--muted)">每个条目分别记录<b>实现事实的出处</b>（scikit-learn、LightGBM、CatBoost 的官方文档或论文摘要）与<b>方法的出发点研究</b>。出发点研究分为“原始文献、代表性研究、教科书”三类。为避免把非原始文献当作原始文献来引用，请在移入教学资料时保持这一区分。</p>
+<div id="mlList"></div>
+
+<h2 id="dl42">7. 神经网络图鉴 — 42 项原文链接</h2>
+<div class="talk">
+  <div class="line"><div class="who"><img src="assets/chars/sia_E08.webp" alt="西娅的引导表情" width="64" height="64"><b>Sia</b>实习生1</div><div class="bubble sia"><span class="e">E08 · 引导</span>神经网络图鉴由我负责。原文读到哪一步、文献信息是否正确，我都分开标注了。</div></div>
+  <div class="line r"><div class="who"><img src="assets/chars/x1_E04.webp" alt="X1 惊讶表情" width="64" height="64"><b>X1</b>旁听者</div><div class="bubble"><span class="e">E04 · 惊讶</span>42 个都是深度学习架构吗？</div></div>
+  <div class="line"><div class="who"><img src="assets/chars/sia_E10.webp" alt="Sia 确认表情" width="64" height="64"><b>Sia</b>实习生1</div><div class="bubble sia"><span class="e">E10 · 确认</span>里面也有 SVM 和马尔可夫链，所以不能称为"42 个深度学习架构"。另外，百科页面中带评分条的只有其中 27 张卡片。</div></div>
+</div>
+<p>审阅基准提交为 <a href="https://github.com/adminmrobo/neural_network_atlas/blob/8ef9b1a7d910d29cdaa0fc5d46fab3a46b9bdd52/2_neural_network_atlas_after.html">8ef9b1a</a>。神经网络图鉴的坐标轴是 <b>表达能力 / 学习稳定性 / 当前实用度</b>三项。建议删除现有说明中"表达能力 = 准确率上限"这一等式。机器人对战的 ATK、HIT、SPD、EN、MEM 是独立的游戏规则数值，不能当作实际的准确率、速度、功耗或内存测量值来解读。</p>
+<h3>百科 27 张卡片的原有评分（保留记录）</h3>
+<div class="tbl"><table id="dlLeg"><thead><tr><th>卡片</th><th>表达能力</th><th>学习稳定性</th><th>当前应用度</th></tr></thead><tbody></tbody></table></div>
+<h3>42 项原文、原文阅读程度、文献核验</h3>
+<p style="font-size:13.5px;color:var(--muted)">右侧第一个标签是编写依据文档时的<b>原文阅读程度</b>（摘要·文献信息 / 检索确认 / 未确认原文），第二个标签是本次<b>文献核验结果</b>（OK / 注意 / 修正）。</p>
+<div class="filter" role="group" aria-label="按原文阅读程度查看" id="dlFilter"></div>
+<div id="dlList"></div>
+<p style="font-size:13.5px;color:var(--muted)">补充资料：扩散模型方面，DDIM[S1]在保持相同训练目标的同时减少采样步数，因此不能写成“扩散必然是1000步”。果蝇视觉网络(41)在原论文摘要中说明，对连线信息无法确定的参数，是通过面向任务的深度学习优化确定的，因此不能写成“无需学习即可完成”。反卷积神经网络需要区分Zeiler等人(2010)的模型与一般的转置卷积层。</p>
+
+<h2 id="verify">8. 要确定评分需要哪些验证步骤</h2>
+<div class="talk">
+  <div class="line r"><div class="who"><img src="assets/chars/x2_E09.webp" alt="X2 思考表情" width="64" height="64"><b>X2</b>旁听者</div><div class="bubble"><span class="e">E09 · 思考</span>那什么时候才能称为"经过验证的评分"？</div></div>
+  <div class="line"><div class="who"><img src="assets/chars/moa_E07.webp" alt="Moa 解释表情" width="64" height="64"><b>Moa</b>实习生2</div><div class="bubble moa"><span class="e">E07 · 说明</span>需要经过下面七个步骤。目前已完成第 1 步内容审阅和引用文献核验。</div></div>
+</div>
+<ol class="steps">
+<li>检查定义是否重叠，是否偏袒某类模型，审阅内容。</li>
+<li>由两名以上评估者分别对多个模型和条件打分，合意前保留原始分数。</li>
+<li>公开完全一致的比例、混淆表和不一致原因，并把加权 kappa[R6] 作为辅助参考。同时说明加权方式、样本数和不确定性。一致性高并不等于标准正确。</li>
+<li>检查目标学习者实际耗费的时间、错误和成功率，以及等级是否吻合[R3]。</li>
+<li>改变模型规模、输入、缺失值或预算时，记录等级如何波动。</li>
+<li>若要加入实际准确率比较，应设计为多个数据集、相同预算、重复实验，并采用恰当的统计比较。Demšar[R7] 建议两个分类器比较用 Wilcoxon 符号秩检验，多个分类器比较用 Friedman 检验加事后检验。不能直接把这套方法用于主观星级。</li>
+<li>公开标准的版本、核验日期、修改原因和审阅者。</li>
+</ol>
+<div class="lp"><b class="h">授课要点</b><p>第 2、3 步可以在课堂上做缩小版复现（参见第 11 节课程方案）。学生亲自制作的一致性表格，是"为什么评分标准需要验证"最有力的证据。</p></div>
+<h3>仍待补充的实证</h3>
+<ul>
+<li>固定模型、输入、实现版本、默认设置和调参预算的评价条件表</li>
+<li>易于解释：测量同一读者完成解释任务的准确度</li>
+<li>易于使用：包括预处理时间、失败率和调参负担的初学者任务实验</li>
+<li>实用度：公开收集期间、检索式、排除标准和总体局限的观察</li>
+<li>神经网络：对"未确认原文"条目进行正文与附录核对，并做种子重复实验</li>
+</ul>
+<h3>每张卡片的证据记录表</h3>
+<pre>模型 / 实现 / 版本 / 任务类别 / 输入 / 规模 / 用户：
+评价维度 / 原有评分 / 修订候选：
+从文献确认的事实：
+来源作者·年份·标题·URL / 原典·代表研究·教科书分类：
+对应章节、表格、图或官方文档小标题：
+将该事实对应到等级的作者判断：
+反例·局限 / 证据状态 / 阅读范围 / 文献核验结果：
+评价日期 / 审阅者 / 基准版本：</pre>
+
+<h2 id="notice">9. 卡片通用说明</h2>
+<div class="notice"><p><b>机器学习图鉴</b> · 星级是在指定条件下比较模型特征的教学性判断，不是准确率排名或产业使用率统计。文献中的事实与作者的等级解读已加以区分，未测量项目不以分数代替。</p></div>
+<div class="notice"><p><b>神经网络图鉴</b> · 本评价是依据模型结构及指定训练条件的文献所做的教学性判断，并非论文本身对星级进行了验证。表达能力不是准确率排名，学习稳定性取决于数据和设置。实用度在收集到统一观测资料之前标注为未测量。游戏能力数值不是实际设备的速度、能耗或内存测量值。</p></div>
+
+<h2 id="faq">10. 预想问题与解答</h2>
+<div class="faq">
+<details><summary>星级是论文给出的吗？</summary><div><p>不是。论文和官方文档只支持第 1 层（事实）。评分是作者在这些事实上应用第 2 层（操作性定义）后做出的判断。可以用第 1 节的三层图来解释。</p></div></details>
+<details><summary>逻辑回归使用 sigmoid，不算非线性吗？</summary><div><p>从输入到概率的映射是非线性的，但决策边界 \(w^\top x+b=0\) 是超平面。sigmoid 是单调变换，不改变边界的形状。因此其表达能力区间与线性回归相同。</p></div></details>
+<details><summary>有万能逼近定理，神经网络的表达能力不是满分吗？</summary><div><p>Hornik 等（1989）证明了只要隐藏层足够宽，逼近解就<b>存在</b>，但没有说明需要多宽，也没有说明能否通过梯度下降找到该解，或能否泛化。必须固定评价单位（宽度、深度）才能评定等级。</p></div></details>
+<details><summary>决策树不是易于解释 5 分吗？</summary><div><p>深度为 3 的树是的，但深度 30 的树或有数千片叶子的树就不是。若不固定第 2 节的评价单位，同一名称会得到不同的分数。</p></div></details>
+<details><summary>为什么实用度留空？即使是大概的估计不也更好吗？</summary><div><p>如果用数字填补未测量的值，学生就会把它当作统计数据来读。下载量、星标和引用数衡量的是与使用率不同的东西[R5]。"未测量"这一信息本身就是准确的信息。</p></div></details>
+<details><summary>能否解读 t-SNE 图中簇与簇之间的距离？</summary><div><p>本图鉴应用了一条原则：仅凭视觉上的分离，不能确定真实的群体或距离关系。图形会随 perplexity、初始化和随机数而改变，因此应记录设置并用其他方法交叉验证。</p></div></details>
+<details><summary>如果学生质疑引用的论文是否真实，怎么办？</summary><div><p>请展示末尾的引用核验记录，并建议同时点击 DOI 链接进行演示。本次核对中，我们在这份资料本身也发现并修正了 1 处 DOI 错误和 2 处被截断的链接。这可以作为真实案例，说明为什么不能不经验证就使用 AI 生成的资料。</p></div></details>
+</div>
+
+<h2 id="plan">11. 50 分钟课程方案 — 评价者一致性实践</h2>
+<div class="tbl"><table class="plan"><thead><tr><th>时间</th><th>活动</th><th>资料·注意事项</th></tr></thead><tbody>
+<tr><td>0–5 分钟</td><td>导入："线性回归易于解释 5 分，是谁定的？"提问</td><td>普通读者版第 1 节的成分表比喻</td></tr>
+<tr><td>5–15 分钟</td><td>说明三层（事实·定义·等级）和评价单位</td><td>教师版第 1、2 节。比较深度 3 与深度 30 的决策树</td></tr>
+<tr><td>15–30 分钟</td><td>两两配对，<b>互不查看</b>，对 6 个模型的"易于解释"打 1–5 分</td><td>只发放第 4-2 节的等级表。用户设为"高中生"，模型规模由教师固定</td></tr>
+<tr><td>30–40 分钟</td><td>计算每对的一致率和加权 kappa，记录不一致原因</td><td>见下方计算公式。同时指出样本仅 6 个，过于太少</td></tr>
+<tr><td>40–50 分钟</td><td>讨论：哪些定义模糊，如何修改第 2 层规则</td><td>与第 8 节的第 2、3 步相连</td></tr>
+</tbody></table></div>
+<p><b>计算公式</b> · 完全一致率 = （给出相同分数的模型数）÷（模型数）。加权 kappa[R6] 设不一致权重为 \(v_{ij}\)，计算为 \(\kappa_w = 1 - \dfrac{\sum v_{ij}\,p_{o,ij}}{\sum v_{ij}\,p_{c,ij}}\)。其中 \(p_o\) 为观测比例，\(p_c\) 为由两名评估者的边缘分布计算出的偶然期望比例。对于 1–5 分这类有序等级，常用分数差的平方（或绝对值）作为权重，但必须注明所用的权重。</p>
+<div class="lp"><b class="h">进行提示</b><p>即使一致性很高，也不代表"标准是正确的"。两人也可能犯了同样的错误。请在总结时务必指出这一点。</p></div>
+</main>
+
+<!-- ============================ 공통: 출처와 검증 ============================ -->
+<h2 id="sources"><span class="v-pub">参考文献列表</span><span class="v-ins">12. 引用核验记录</span></h2>
+<div class="v-pub">
+  <p>这是本附录中出现的全部研究。✓ 表示已核验文献信息，⚠ 表示只核验了部分。已修正的条目记录在第 6 节。</p>
+  <div class="bibg" id="bibPub"></div>
+</div>
+<div class="v-ins">
+  <div class="callout"><p><b>核验范围</b> · 已核对作者、标题、年份、出处、卷期、页码、DOI 或 arXiv 编号是否与实际文献一致。并未对正文论断进行全文原文比对，原文阅读程度以第 7 节的第一个标签为准。</p></div>
+  <div class="tbl"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody>
+  <tr><td>核验日期</td><td>2026-11-15</td></tr>
+  <tr><td>方法</td><td>对每条来源，通过网络搜索查找出版社（Springer、Wiley、IEEE、ACM、AAAI、Nature、JMLR、NeurIPS 等）页面、学术索引（DBLP、PubMed、Scilit、mlanthology 等）以及 arXiv 摘要页，并比对文献信息各要素</td></tr>
+  <tr><td>判定</td><td><span class="tag t-ok">OK</span> 文献要素一致 · <span class="tag t-s">注意</span> 仅部分要素得到确认（如会议版出版、页码范围），或索引之间写法不同 · <span class="tag t-x">修正</span> 发现错误并已更正</td></tr>
+  <tr><td>结果</td><td>共 80 条：OK 73 · 注意 4 · 修正 3</td></tr>
+  <tr><td>局限</td><td>doi.org 页面未直接访问（工作环境的网络限制），DOI 写法是与搜索结果中出现的 DOI 进行比对的。出版后是否有更正或撤稿，不在核验范围内。</td></tr>
+  </tbody></table></div>
+  <div class="filter" role="group" aria-label="按核验结果查看" id="vtFilter"></div>
+  <div class="tbl"><table class="vt" id="vt"><thead><tr><th>分类</th><th>文献</th><th>出处位置</th><th>核验</th><th>备注</th></tr></thead><tbody></tbody></table></div>
+</div>
+
+<div class="next"><a href="index.html">← 机器学习模型图鉴</a><a href="https://adminmrobo.github.io/neural_network_atlas/0_neural_network_essence.html">神经网络结构图鉴 →</a><a href="#top">↑ 回到顶部</a></div>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">本页涉及的概念、方法、生物对应、论断及未决问题汇集于此。可以搜索，点击条目查看邻接关系，并通过"前往说明"返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">可将知识索引连同来源一并下载为文件。用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV）以及多页合并（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "criteria", "nodes": [{"id": "lab:metric/accuracy", "type": "Metric", "label": {"ko": "정확도", "en": "Accuracy", "zh": "准确率"}, "page": "criteria", "anchor": "#p-try", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "맞힌 비율. 불균형 데이터에서 속기 쉽다.", "zh": "预测正确的比例。在数据不平衡时容易被误导。"}}, {"id": "lab:method/logistic-regression", "type": "Method", "label": {"ko": "로지스틱 회귀 (다항)", "en": "Multinomial logistic regression", "zh": "逻辑回归（多项）"}, "page": "criteria", "anchor": "#p-bars", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "정답별 점수 → 소프트맥스 → 확률", "zh": "各类别得分 → softmax → 概率"}}, {"id": "lab:method/svm", "type": "Method", "label": {"ko": "SVM", "en": "support vector machine"}, "page": "criteria", "anchor": "#p-dl", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "두 클래스 사이 여백(마진)이 가장 넓은 경계를 찾는 분류 알고리즘.", "zh": "寻找两类之间间隔（margin）最宽的边界的分类算法。"}}, {"id": "lab:concept/decision-tree", "type": "Concept", "label": {"ko": "결정 트리", "en": "Decision tree", "zh": "决策树"}, "page": "criteria", "anchor": "#p-bars", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ml", "ai"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:method/knn", "type": "Method", "label": {"ko": "KNN", "en": "k-nearest neighbors"}, "page": "criteria", "anchor": "#p-bars", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "새 데이터와 가장 가까운 K개 이웃의 다수결(또는 평균)로 예측하는 알고리즘.", "zh": "由与新数据最近的 K 个邻居的多数投票（或平均）进行预测的算法。"}}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics", "zh": "准确率·损失指标"}, "page": "criteria", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/glm-logistic", "type": "Topic", "label": {"ko": "로지스틱 회귀(GLM)", "en": "Logistic regression (GLM)", "zh": "逻辑回归（GLM）"}, "page": "criteria", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/svm", "type": "Topic", "label": {"ko": "서포트 벡터 머신", "en": "Support vector machine", "zh": "支持向量机"}, "page": "criteria", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/decision-tree", "type": "Topic", "label": {"ko": "결정 트리", "en": "Decision tree", "zh": "决策树"}, "page": "criteria", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/knn", "type": "Topic", "label": {"ko": "k-최근접 이웃", "en": "k-nearest neighbors", "zh": "k 近邻"}, "page": "criteria", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:metric/accuracy", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#p-try", "confidence": "medium"}, {"s": "lab:method/logistic-regression", "p": "lab:broader", "o": "lab:topic/glm-logistic", "anchor": "#p-bars", "confidence": "medium"}, {"s": "lab:method/svm", "p": "lab:broader", "o": "lab:topic/svm", "anchor": "#p-dl", "confidence": "medium"}, {"s": "lab:concept/decision-tree", "p": "lab:broader", "o": "lab:topic/decision-tree", "anchor": "#p-bars", "confidence": "medium"}, {"s": "lab:method/knn", "p": "lab:broader", "o": "lab:topic/knn", "anchor": "#p-bars", "confidence": "medium"}, {"s": "lab:method/knn", "p": "lab:prerequisiteOf", "o": "lab:method/svm", "anchor": "#p-bars", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/knn", "p": "lab:contrastsWith", "o": "lab:method/logistic-regression", "anchor": "#p-bars", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/logistic-regression", "p": "lab:evaluatedBy", "o": "lab:metric/accuracy", "anchor": "#p-bars", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/logistic-regression", "p": "lab:prerequisiteOf", "o": "lab:method/knn", "anchor": "#p-bars", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"별지 · 도감 별점의 판단 기준","schema:dateCreated":"2026-11-24","schema:version":"1.1","dct:isPartOf":"머신러닝 모델 도감 · 엣센스","schema:about":[{"@id":"lab:metric/accuracy"},{"@id":"lab:method/logistic-regression"},{"@id":"lab:method/svm"},{"@id":"lab:concept/decision-tree"},{"@id":"lab:method/knn"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:metric/accuracy","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"정확도","@language":"ko"},{"@value":"Accuracy","@language":"en"}],"skos:definition":[{"@value":"맞힌 비율. 불균형 데이터에서 속기 쉽다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"criteria","lab:anchor":"#p-try","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:method/logistic-regression","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"로지스틱 회귀 (다항)","@language":"ko"},{"@value":"Multinomial logistic regression","@language":"en"}],"skos:definition":[{"@value":"정답별 점수 → 소프트맥스 → 확률","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"criteria","lab:anchor":"#p-bars","lab:broader":[{"@id":"lab:topic/glm-logistic"}],"skos:broader":[{"@id":"lab:topic/glm-logistic"}],"lab:evaluatedBy":[{"@id":"lab:metric/accuracy"}],"lab:prerequisiteOf":[{"@id":"lab:method/knn"}]},{"@id":"lab:method/svm","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SVM","@language":"ko"},{"@value":"support vector machine","@language":"en"}],"skos:definition":[{"@value":"두 클래스 사이 여백(마진)이 가장 넓은 경계를 찾는 분류 알고리즘.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"criteria","lab:anchor":"#p-dl","lab:broader":[{"@id":"lab:topic/svm"}],"skos:broader":[{"@id":"lab:topic/svm"}]},{"@id":"lab:concept/decision-tree","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"결정 트리","@language":"ko"},{"@value":"Decision tree","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"criteria","lab:anchor":"#p-bars","lab:broader":[{"@id":"lab:topic/decision-tree"}],"skos:broader":[{"@id":"lab:topic/decision-tree"}]},{"@id":"lab:method/knn","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"KNN","@language":"ko"},{"@value":"k-nearest neighbors","@language":"en"}],"skos:definition":[{"@value":"새 데이터와 가장 가까운 K개 이웃의 다수결(또는 평균)로 예측하는 알고리즘.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"criteria","lab:anchor":"#p-bars","lab:broader":[{"@id":"lab:topic/knn"}],"skos:broader":[{"@id":"lab:topic/knn"}],"lab:prerequisiteOf":[{"@id":"lab:method/svm"}],"lab:contrastsWith":[{"@id":"lab:method/logistic-regression"}]},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"criteria","lab:anchor":"#kg"},{"@id":"lab:topic/glm-logistic","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"로지스틱 회귀(GLM)","@language":"ko"},{"@value":"Logistic regression (GLM)","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"criteria","lab:anchor":"#kg"},{"@id":"lab:topic/svm","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"서포트 벡터 머신","@language":"ko"},{"@value":"Support vector machine","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"criteria","lab:anchor":"#kg"},{"@id":"lab:topic/decision-tree","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"결정 트리","@language":"ko"},{"@value":"Decision tree","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"criteria","lab:anchor":"#kg"},{"@id":"lab:topic/knn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"k-최근접 이웃","@language":"ko"},{"@value":"k-nearest neighbors","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"criteria","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "别册 · 图鉴评分的判定标准", "number": "01", "series": "机器学习模型图鉴 · M-Robo", "date": "2026-11-24", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:metric/accuracy", "lab:method/logistic-regression", "lab:method/svm", "lab:concept/decision-tree", "lab:method/knn"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/machine_learning_model_atlas/criteria.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "安尚善 (2026). 附录 · 图鉴星级的判断标准. 机器学习模型图鉴 · 精华版, v1.1.", "title_ko": "별지 · 도감 별점의 판단 기준", "series_ko": "머신러닝 모델 도감 · 엣센스", "suggestedCitation_ko": "안상선 (2026). 별지 · 도감 별점의 판단 기준. 머신러닝 모델 도감 · 엣센스, v1.1.", "language": ["zh"], "translationOf": "criteria.html"}</script>
+<!-- /lab-kg:body -->
+<footer>本附录整理了评价标准、记录、验证流程及来源核验结果。并未对机器学习 27 种和神经网络 42 项的新评分或使用率进行验证。角色插图使用了<a href="https://github.com/adminmrobo/fruitfly-lab-expressions">果蝇实验室·角色表情库</a>的表情（E01~E25）。X1~X3 没有"嘿嘿"（E25）表情，因此以慌张（E15）代替。</footer>
+</div>
+
+<script type="application/json" id="data">{"ml": [{"no": "01", "name": "线性回归", "legacy": [1, 5, 5, 4], "src": "Ordinary Least Squares", "url": "https://scikit-learn.org/stable/modules/linear_model.html#ordinary-least-squares", "axes": {"표현력": "对原变量的仿射函数。若加入多项式项，需另行评估。", "해석 쉬움": "可直接读取少量变量的系数和预测式，但它不是因果效应。", "다루기 쉬움": "数值求解本身简单，但仍需检查缺失值、共线性和异常值。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 4 分为定性值，未确认其依据。"}, "guide": "表达力 1 在原变量概况中保留为候选。解释性与便利性的最高分需注明条件。", "plain": "画出与数据最吻合的直线（平面），并用该线进行预测。", "bib": "ESL", "role": "教科书整理", "rnote": "最小二乘法本身可追溯到 19 世纪，这里以可核实的标准教材作为依据。"}, {"no": "02", "name": "岭回归", "legacy": [1, 4, 5, 4], "src": "Ridge regression", "url": "https://scikit-learn.org/stable/modules/linear_model.html#ridge-regression-and-classification", "axes": {"표현력": "L2 正则化不会使函数族变为非线性。", "해석 쉬움": "系数公开，但收缩和变量单位会影响解释。", "다루기 쉬움": "需增加正则化强度选择和尺度管理。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 4 分为定性值，未确认其依据。"}, "guide": "OLS 与表达力相同是合理的。便利性 5 不能无条件保留。", "plain": "与线性回归相同，但通过对过大的系数施加惩罚，使结果更稳定。", "bib": "HK70", "role": "原典", "rnote": ""}, {"no": "03", "name": "Lasso 回归", "legacy": [1, 5, 4, 4], "src": "Lasso", "url": "https://scikit-learn.org/stable/modules/linear_model.html#lasso", "axes": {"표현력": "L1 正则化的线性函数。稀疏性并不等于表达力的增加。", "해석 쉬움": "系数可能变为 0 从而更简洁，但被选中的变量并不等于原因。", "다루기 쉬움": "需检查正则化、尺度和收敛。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 4 分为定性值，未确认其依据。"}, "guide": "解释性 5 需先确认实际入选变量数和稳定性后再判断。", "plain": "由于惩罚方式不同，贡献较小的变量系数会被直接压为 0。", "bib": "T96", "role": "原典", "rnote": ""}, {"no": "04", "name": "逻辑回归", "legacy": [2, 5, 5, 5], "src": "Logistic regression", "url": "https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression", "axes": {"표현력": "原变量二分类的边界是线性的。仅靠 sigmoid 输出不会形成非线性边界。", "해석 쉬움": "对数几率系数和个体预测可解释，但概率变化量并不恒定。", "다루기 쉬움": "需区分正则化、求解器、尺度、类别不平衡和阈值。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 5 分为定性值，未确认其依据。"}, "guide": "在相同尺度下，表达力 2 与 OLS 的 1 之间缺乏依据。需分开任务族或使用相同锚点。", "plain": "将直线计算出的分数转换为 0~1 之间的概率，以判断“是/否”。", "bib": "C58", "role": "早期代表性的形式化", "rnote": "逻辑斯谛模型的起源可追溯到更早的生物统计研究。"}, {"no": "05", "name": "线性判别分析", "legacy": [2, 4, 5, 2], "src": "Mathematical formulation; LDA; Shrinkage", "url": "https://scikit-learn.org/stable/modules/lda_qda.html", "axes": {"표현력": "在共享协方差的高斯假设下得到线性边界。与 QDA 不同。", "해석 쉬움": "可用均值、协方差和先验概率解释决策过程。", "다루기 쉬움": "在高维小样本下，协方差估计和收缩选择很重要。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 2 分为定性值，未确认其依据。"}, "guide": "若没有数据和假设适用性的支持，便利性 5 不能被泛化。", "plain": "寻找两组最能区分开的方向，并沿该方向进行划分。", "bib": "F36", "role": "原典", "rnote": ""}, {"no": "06", "name": "k 近邻", "legacy": [3, 4, 4, 3], "src": "Nearest Neighbors Classification / Regression; Algorithms", "url": "https://scikit-learn.org/stable/modules/neighbors.html", "axes": {"표현력": "通过邻居和距离规则来表示局部的非线性关系。", "해석 쉬움": "可以展示邻居样本，但很难用简单的公式解释整体边界。", "다루기 쉬움": "需综合考虑 k、距离、尺度和预测成本。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 3 分为定性值，未确认其依据。"}, "guide": "解释 4 应限定于基于样本的局部说明。", "plain": "查看新数据最近的 k 个邻居，并以多数表决确定类别。", "bib": "CH67", "role": "代表性理论研究", "rnote": "这是证明最近邻规则误差上界的论文。最初的提出据说见于更早的技术报告。"}, {"no": "07", "name": "支持向量机", "legacy": [2, 3, 4, 3], "src": "Classification; LinearSVC; Tips on Practical Use", "url": "https://scikit-learn.org/stable/modules/svm.html", "axes": {"표현력": "本卡片仅限于线性 SVM，不与核卡片混合。", "해석 쉬움": "可以解释权重和间隔，但在高维下负担会增大。", "다루기 쉬움": "需管理 C 与尺度。不同实现之间的优化存在差异。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 3 分为定性值，未确认其依据。"}, "guide": "若为线性边界，应采用与 logistic 和 LDA 相同的表达力锚点。", "plain": "寻找使两类之间空隙（间隔）最宽的分界线。", "bib": "CV95", "role": "原始文献（软间隔）", "rnote": ""}, {"no": "08", "name": "核 SVM", "legacy": [4, 2, 3, 2], "src": "Kernel functions; Tips on Practical Use", "url": "https://scikit-learn.org/stable/modules/svm.html", "axes": {"표현력": "通过 RBF 等非线性核来表示复杂的边界。", "해석 쉬움": "支持向量和核的和可以计算，但并不是按原变量的简单效应。", "다루기 쉬움": "对 C、gamma、尺度和样本数敏感。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 2 分为定性值，未确认其依据。"}, "guide": "“表达力高，解释性与便利性低”是有条件的方向性判断，并非 4、2、3 的验证结果。", "plain": "相当于把数据映射到另一个空间进行计算，从而得到弯曲的边界。", "bib": "BGV92", "role": "原始文献（核最大间隔）", "rnote": ""}, {"no": "09", "name": "朴素贝叶斯", "legacy": [2, 4, 5, 3], "src": "Naive Bayes; Gaussian / Multinomial / Bernoulli", "url": "https://scikit-learn.org/stable/modules/naive_bayes.html", "axes": {"표현력": "条件独立假设。边界随分布形式而变化，因此单一的表达力评价需谨慎。", "해석 쉬움": "先验概率和条件似然可以解释。这与概率校准的准确性是两回事。", "다루기 쉬움": "需根据输入选择 Gaussian、Multinomial 等变体并进行平滑处理。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 3 分为定性值，未确认其依据。"}, "guide": "若未明确子变体，则暂缓给出综合评分。", "plain": "“朴素地”假设各特征彼此不相关，并通过乘以概率进行判断。", "bib": "DP97", "role": "代表性分析研究", "rnote": "这不是首次提出朴素贝叶斯的论文，而是分析即使独立假设被破坏仍能良好工作的原因的研究。"}, {"no": "10", "name": "高斯过程", "legacy": [4, 3, 2, 3], "src": "GPR; Kernels", "url": "https://scikit-learn.org/stable/modules/gaussian_process.html", "axes": {"표현력": "核决定了函数的平滑性等先验结构。", "해석 쉬움": "可以解释预测均值和方差，但方差低并不意味着解释更容易。", "다루기 쉬움": "需检查核、噪声、初值与优化，以及稠密矩阵的计算成本。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 3 分为定性值，未确认其依据。"}, "guide": "不确定性输出与解释性等级需分别判定。", "plain": "既给出预测值，也告诉你“有多确定”的概率式曲线拟合。", "bib": "RW06", "role": "教科书", "rnote": ""}, {"no": "11", "name": "决策树", "legacy": [3, 5, 4, 3], "src": "Decision Trees; Tips on practical use", "url": "https://scikit-learn.org/stable/modules/tree.html", "axes": {"표현력": "通过连续划分来表示非线性和交互作用。深度和叶子数限制了其范围。", "해석 쉬움": "浅层树的路径容易直接阅读，大树则不然。", "다루기 쉬움": "预处理负担可能较少，但需要剪枝和过拟合控制。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 3 分为定性值，未确认其依据。"}, "guide": "解释 5 应只允许用于浅层树的概况。", "plain": "像玩“二十个问题”一样，通过连续提问来划分数据。", "bib": "CART", "role": "原始文献（CART）", "rnote": "ID3·C4.5 등 다른 트리 계보도 있습니다."}, {"no": "12", "name": "随机森林", "legacy": [4, 3, 5, 5], "src": "Forests of randomized trees; Random Forests", "url": "https://scikit-learn.org/stable/modules/ensemble.html", "axes": {"표현력": "通过多棵树的平均或投票来表示非线性结构。", "해석 쉬움": "整个森林比单棵树更难阅读。重要性并不是完整的解释。", "다루기 쉬움": "树的数量、特征抽样、叶子大小和内存成本仍需考虑。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 5 分为定性值，未确认其依据。"}, "guide": "解释 3 与便利性 5 属于经验初稿，并非自动认证的数值。", "plain": "构建许多略有差异的决策树，并让它们投票。", "bib": "B01", "role": "原典", "rnote": ""}, {"no": "13", "name": "极端随机树", "legacy": [4, 3, 5, 2], "src": "Extremely Randomized Trees", "url": "https://scikit-learn.org/stable/modules/ensemble.html", "axes": {"표현력": "通过包含随机划分的树集合来表示复杂结构。", "해석 쉬움": "整个集合的解释负担大于单条路径。", "다루기 쉬움": "需检查随机化、树的大小和样本规模。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 2 分为定性值，未确认其依据。"}, "guide": "RF 与相同分数是否采用相同标准，需另行检验。", "plain": "比随机森林更进一步随机选择划分标准，从而更快地构建。", "bib": "GEW06", "role": "原典", "rnote": ""}, {"no": "14", "name": "AdaBoost", "legacy": [3, 3, 4, 2], "src": "AdaBoost", "url": "https://scikit-learn.org/stable/modules/ensemble.html", "axes": {"표현력": "按顺序组合弱学习器。表达力取决于基学习器。", "해석 쉬움": "小型 stump 集合可以追踪，但迭代次数增加后就难以阅读。", "다루기 쉬움": "需确认基学习器、学习率和迭代次数。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 2 分为定性值，未确认其依据。"}, "guide": "缺少基学习器信息的表达力 3 属于条件不明。", "plain": "对前一个模型误分类的数据加权，使下一个模型聚焦于这些数据。", "bib": "FS97", "role": "原典", "rnote": ""}, {"no": "15", "name": "梯度提升", "legacy": [5, 2, 3, 3], "src": "Gradient Tree Boosting; Regularization", "url": "https://scikit-learn.org/stable/modules/ensemble.html", "axes": {"표현력": "沿损失的改进方向逐步加入树。", "해석 쉬움": "由于是求和结构，无法通过单一路径解释整体。", "다루기 쉬움": "需同时选择深度、学习率、迭代次数和早停。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 3 分为定性值，未确认其依据。"}, "guide": "5 并不表示性能胜出。需要样本和调参预算。", "plain": "后续的树逐步弥补前一个模型留下的误差。", "bib": "F01", "role": "原典", "rnote": ""}, {"no": "16", "name": "XGBoost", "legacy": [5, 2, 3, 5], "src": "Chen & Guestrin (2016), abstract; tree boosting system", "url": "https://arxiv.org/abs/1603.02754", "axes": {"표현력": "树的提升实现，应与线性 booster 区分。", "해석 쉬움": "由于是多棵树的和，评估者认为难以直接解释整体规则。", "다루기 쉬움": "正则化、稀疏处理和计算优化有助于便利性，但并不能省去调参。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 5 分为定性值，未确认其依据。"}, "guide": "可扩展性实验不应被解释为所有环境下的最高分或 2026 年的使用率。", "plain": "在梯度提升基础上，通过正则化和计算优化加以改进的系统。", "bib": "CG16", "role": "原典", "rnote": ""}, {"no": "17", "name": "LightGBM", "legacy": [5, 2, 3, 5], "src": "Features: Histogram; Leaf-wise; Categorical", "url": "https://lightgbm.readthedocs.io/en/stable/Features.html", "axes": {"표현력": "通过 leaf-wise 树生长形成灵活的划分。", "해석 쉬움": "树集成的解释负担依然存在。", "다루기 쉬움": "直方图和类别特征处理有用，但需要 num_leaves 等过拟合控制。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 5 分为定性值，未确认其依据。"}, "guide": "速度和内存优势需注明比较条件，并不代表始终最快。", "plain": "将数值划分为区间（直方图），并按叶子逐步生长树，因而在大数据上较快。", "bib": "K17", "role": "原典", "rnote": ""}, {"no": "18", "name": "CatBoost", "legacy": [5, 2, 4, 4], "src": "Categorical features; Transforming categorical features", "url": "https://catboost.ai/docs/en/features/categorical-features", "axes": {"표현력": "将类别信息与数值特征组合转换，用于提升。", "해석 쉬움": "类别组合与树的和比简单系数的解释负担更高，这是评估者的判断。", "다루기 쉬움": "可减轻类别型处理的负担，但仍需数据类型、泄漏和验证。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 4 分为定性值，未确认其依据。"}, "guide": "便利性 4 是针对类别型数据概况的建议，并非对所有数据的排名。", "plain": "擅长将城市、颜色等类别变量转换为数字，同时避免泄露标签信息。", "bib": "P18", "role": "原典", "rnote": ""}, {"no": "19", "name": "k-均值", "legacy": [2, 4, 5, 5], "src": "K-means", "url": "https://scikit-learn.org/stable/modules/clustering.html", "axes": {"표현력": "寻找符合到中心的平方距离目标的结构。", "해석 쉬움": "中心和分配较易解释，但有意义的簇名称需另行解释。", "다루기 쉬움": "需考虑 k、初始化、尺度和异常值。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 5 分为定性值，未确认其依据。"}, "guide": "将表达力作为簇结构适配性的维度单独处理。", "plain": "设定 k 个中心，反复进行“分配到最近中心 → 重新计算中心”。", "bib": "L82", "role": "原典", "rnote": "这是 1957 年的内部报告于 1982 年出版的版本。"}, {"no": "20", "name": "层次聚类", "legacy": [2, 5, 4, 3], "src": "Hierarchical clustering", "url": "https://scikit-learn.org/stable/modules/clustering.html", "axes": {"표현력": "不同的 linkage 与距离选择会形成不同的合并结构。", "해석 쉬움": "小型树状图易于阅读，但在大样本中会变得复杂。", "다루기 쉬움": "需选择连接准则、切割高度与计算量。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 3 分为定性值，未确认其依据。"}, "guide": "解释 5 应限定于小型树状图的条件。", "plain": "将相近的样本逐一合并，形成谱系图（树状图）。", "bib": "W63", "role": "代表性准则（Ward 连接）", "rnote": "这并不是层次聚类整体唯一的原始文献。"}, {"no": "21", "name": "DBSCAN", "legacy": [3, 3, 3, 3], "src": "DBSCAN", "url": "https://scikit-learn.org/stable/modules/clustering.html", "axes": {"표현력": "通过密度连接区分非凸簇和噪声。", "해석 쉬움": "能够说明核心点、边界点和噪声点的规则。", "다루기 쉬움": "需注意 eps、min_samples、距离和密度差异。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 3 分为定性值，未确认其依据。"}, "guide": "支持非凸形状并不意味着对所有数据都更优。", "plain": "密集聚集的区域视为簇，孤立的点视为噪声。", "bib": "E96", "role": "原典", "rnote": ""}, {"no": "22", "name": "高斯混合模型", "legacy": [3, 3, 3, 3], "src": "Gaussian Mixture; EM; covariance options", "url": "https://scikit-learn.org/stable/modules/mixture.html", "axes": {"표현력": "用多个高斯成分对密度建模。取决于成分数和协方差形式。", "해석 쉬움": "可以读取均值、协方差和归属概率，但成分并不保证对应真实群体。", "다루기 쉬움": "需检查初始化、成分数、协方差正则化和奇异性。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 3 分为定性值，未确认其依据。"}, "guide": "将簇发现与密度估计分开说明。", "plain": "假设数据由多个钟形分布混合而成，并寻找这些分布。", "bib": "DLR77", "role": "学习算法（EM）的原始文献", "rnote": "混合分布模型本身更为古老。"}, {"no": "23", "name": "主成分分析", "legacy": [2, 4, 5, 5], "src": "PCA", "url": "https://scikit-learn.org/stable/modules/decomposition.html", "axes": {"표현력": "寻找保持方差的线性子空间。需与非线性流形学习区分。", "해석 쉬움": "可以查看载荷和解释方差，但坐标轴的含义并不会自动生成。", "다루기 쉬움": "中心化与标准化不同，需选择保留的维数和求解器。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 5 分为定性值，未确认其依据。"}, "guide": "PCA 的表达力 2 与分类器分数不直接比较。", "plain": "只保留数据散布最广的几个方向，从而降低维度。", "bib": "P01", "role": "原典", "rnote": "也常提及 Hotelling（1933）的表述。"}, {"no": "24", "name": "t-SNE", "legacy": [4, 2, 3, 4], "src": "van der Maaten & Hinton (2008), abstract; method", "url": "https://jmlr.org/papers/v9/vandermaaten08a.html", "axes": {"표현력": "将高维的近邻关系映射到低维可视化的非线性方法。", "해석 쉬움": "视觉上的分离不能确定真实群体或因果关系，需应用这一评价原则。", "다루기 쉬움": "需记录 perplexity、初始化和优化设置才能复现。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 4 分为定性值，未确认其依据。"}, "guide": "表达力 4 与准确率无关。簇的大小和距离需另行验证。", "plain": "在保持相近点彼此靠近的同时，将高维数据展开为 2 或 3 维图像。", "bib": "MH08", "role": "原典", "rnote": ""}, {"no": "25", "name": "UMAP", "legacy": [4, 2, 3, 4], "src": "McInnes, Healy & Melville, v3 (2020; initial 2018), abstract", "url": "https://arxiv.org/abs/1802.03426", "axes": {"표현력": "以流形结构的低维表示为目标。", "해석 쉬움": "嵌入轴并非对原变量的直接系数解释，这是评估者的判断。", "다루기 쉬움": "需固定邻居数、距离、min_dist 和随机种子。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 4 分为定性值，未确认其依据。"}, "guide": "不应将论文中的比较结果扩大解释为在所有数据上都优于 t-SNE。", "plain": "目标与 t-SNE 相似，但速度更快，并试图保留更多的大尺度结构。", "bib": "MHM18", "role": "原典", "rnote": ""}, {"no": "26", "name": "孤立森林", "legacy": [3, 3, 4, 4], "src": "Isolation Forest", "url": "https://scikit-learn.org/stable/modules/outlier_detection.html", "axes": {"표현력": "利用随机划分中孤立路径的长度作为异常分数。", "해석 쉬움": "可以查看分数和路径，但不会自动确定异常的原因。", "다루기 쉬움": "需检查抽样、树的数量、判定阈值以及误报成本。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 4 分为定性值，未确认其依据。"}, "guide": "不应使用与分类准确率同轴的表达力分数。", "plain": "随机切分时较快被单独隔离的点被视为异常。", "bib": "LTZ08", "role": "原典", "rnote": ""}, {"no": "27", "name": "多层感知机", "legacy": [5, 1, 2, 4], "src": "MLP; Advantages and disadvantages; Tips", "url": "https://scikit-learn.org/stable/modules/neural_networks_supervised.html", "axes": {"표현력": "通过非线性隐藏层表示复杂函数。", "해석 쉬움": "即使公开大量权重，也不意味着人类能够直接解释。", "다루기 쉬움": "需要管理尺度、宽度、深度、学习率、初始化和收敛。", "요즘 활용도": "没有收集同一标准下的 2026 年观测数据，因此为**未测量**。原有 4 分为定性值，未确认其依据。"}, "guide": "5 是在假设规模充足且训练成功的前提下对灵活性的判断，而非保证的准确度。", "plain": "堆叠多层神经元，并通过反向传播误差（反向传播）进行学习的基础神经网络。", "bib": "RHW86", "role": "学习方法（反向传播）的代表性原始文献", "rnote": ""}], "dl": [{"no": "01", "name": "感知机", "key": "perceptron", "what": "单层阈值线性分类器。", "use": "表达力判断中采用了原变量线性边界的限制。", "lim": "需先确认是否线性可分。收敛条件与泛化性能是不同的问题。", "ref": "Rosenblatt (1958). The perceptron: A probabilistic model for information storage and organization in the brain. Psychological Review, 65, 386–408.", "url": "https://doi.org/10.1037/h0042519", "lvl": "未确认原文", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D01"}, {"no": "02", "name": "前馈神经网络", "key": "feed-forward", "what": "具有非线性隐藏层的前馈函数逼近器。", "use": "仅凭存在隐藏层不能确定评分 2 或 3。需将宽度与激活函数纳入评估单元。", "lim": "通用逼近结果是在足够容量下的存在性定理，并不保证学习成功或样本效率。", "ref": "Hornik, Stinchcombe & White (1989). Multilayer feedforward networks are universal approximators. Neural Networks, 2(5), 359–366.", "url": "https://doi.org/10.1016/0893-6080(89)90020-8", "lvl": "未确认原文", "vc": "修正", "vn": "修正了 DOI 链接在括号处被截断的问题。卷、期、页码已与书目核对。", "bib": "D02"}, {"no": "03", "name": "径向基函数网络", "key": "rbf-network", "what": "基于距离的径向基函数与输出的组合。", "use": "需记录局部响应以及中心与宽度的数量作为表达力依据。", "lim": "中心选择、宽度和正则化会影响性能和数值条件。并非所有 RBF 网络都是相同的线性学习问题。", "ref": "Park & Sandberg (1991). Universal Approximation Using Radial-Basis-Function Networks. Neural Computation, 3, 246–257.", "url": "https://doi.org/10.1162/neco.1991.3.2.246", "lvl": "未确认原文", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D03"}, {"no": "04", "name": "深度前馈神经网络", "key": "deep-feed-forward", "what": "多层非线性变换与反向传播学习。", "use": "只能在深度、宽度、激活函数和正则化相同的概况中比较表达力与稳定性。", "lim": "仅仅因为更深，并不一定比浅层网络更准确。反向传播的论文也不认证图鉴中的某个具体等级。", "ref": "Rumelhart, Hinton & Williams (1986). Learning representations by back-propagating errors. Nature, 323, 533–536.", "url": "https://doi.org/10.1038/323533a0", "lvl": "未确认原文", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D04"}, {"no": "05", "name": "支持向量机", "key": "svm", "what": "最大间隔分类，通过核进行非线性扩展。", "use": "作为非神经网络的比较项目单独处理。线性与核的概况需分开。", "lim": "不要将固定核的凸优化与初学者调参的容易程度混为一谈。需要设置 C、核和尺度化。", "ref": "Cortes & Vapnik (1995). Support-vector networks. Machine Learning, 20, 273–297.", "url": "https://doi.org/10.1007/BF00994018", "lvl": "摘要·文献信息", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D05"}, {"no": "06", "name": "极限学习机", "key": "elm", "what": "计算固定隐藏特征与输出权重。", "use": "减轻输出层学习负担可作为稳定性与便利性的候选依据，需与表达力分开看待。", "lim": "原文并未一般性地证明较低的准确率上界。需记录隐藏节点数、随机种子、正则化以及线性系统的条件数。", "ref": "Huang, Zhu & Siew (2006). Extreme learning machine: Theory and applications. Neurocomputing, 70, 489–501.", "url": "https://doi.org/10.1016/j.neucom.2005.12.126", "lvl": "未确认原文", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D06"}, {"no": "07", "name": "柯尔莫哥洛夫–阿诺德网络", "key": "kan", "what": "在边上放置可学习的单变量函数的结构。", "use": "可在相应范围内说明数值逼近与科学问题中的结构可解释性。", "lim": "不能一般性地认为它比 MLP 更准确或更快，也不能认为在所有任务中都更具解释性。需注明网格和样条设置。", "ref": "Liu et al.（2024；arXiv 修订于 2025）。KAN: Kolmogorov-Arnold Networks.", "url": "https://arxiv.org/abs/2404.19756", "lvl": "摘要·文献信息", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D07"}, {"no": "08", "name": "深度卷积神经网络", "key": "dcn", "what": "利用局部连接和权重共享的视觉模型。", "use": "将与图像空间结构相符的归纳偏置，作为表达力与效率的条件性优势来记录。", "lim": "局部性并非对所有数据都有利。准确率比较需保持数据、增强和参数量一致。", "ref": "LeCun, Bottou, Bengio & Haffner (1998). Gradient-based learning applied to document recognition. Proceedings of the IEEE, 86, 2278–2324.", "url": "https://doi.org/10.1109/5.726791", "lvl": "未确认原文", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D08"}, {"no": "09", "name": "反卷积神经网络", "key": "deconv-net", "what": "用于图像重建的基于卷积的生成表示。", "use": "需区分 Zeiler 的 deconvolutional network 与一般的转置卷积层。", "lim": "不应简单地写成对 CNN 进行数学上的逆变换的网络。需指定层与推断方法，才能评估稳定性。", "ref": "Zeiler, Krishnan, Taylor & Fergus (2010). Deconvolutional Networks. CVPR, 2528–2535.", "url": "https://doi.org/10.1109/CVPR.2010.5539957", "lvl": "检索确认", "vc": "OK", "vn": "已核实 CVPR 2010 第 2528–2535 页及 DOI。链接已由作者 PDF 改为 DOI。", "bib": "D09"}, {"no": "10", "name": "卷积逆图形网络", "key": "dcign", "what": "分离图像中的姿态、光照等生成因素。", "use": "以该任务及其训练设计对应的各因素潜在表示作为依据。", "lim": "不应与一般图像 VAE 的整体等同。需保留原文中的监督与小批量构成条件。", "ref": "Kulkarni, Whitney, Kohli & Tenenbaum (2015). Deep Convolutional Inverse Graphics Network.", "url": "https://arxiv.org/abs/1503.03167", "lvl": "摘要·文献信息", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D10"}, {"no": "11", "name": "胶囊网络", "key": "capsule-net", "what": "向量胶囊与动态路由。", "use": "说明设计目标是表示部分与整体的关系。", "lim": "不应断言迭代路由的计算量，或超出原文数据集范围的优势。", "ref": "Sabour, Frosst & Hinton (2017). Dynamic Routing Between Capsules. NeurIPS.", "url": "https://arxiv.org/abs/1710.09829", "lvl": "摘要·文献信息", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D11"}, {"no": "12", "name": "U-Net", "key": "u-net", "what": "编码器–解码器与各分辨率之间的连接。", "use": "作为在图像分割中结合位置信息与上下文的结构性依据进行记录。", "lim": "不要将生成模型中的 U-Net 变体与原始医学分割模型的性能混为一谈。还需考虑类别不平衡和数据增强。", "ref": "Ronneberger, Fischer & Brox (2015). U-Net: Convolutional Networks for Biomedical Image Segmentation. MICCAI.", "url": "https://arxiv.org/abs/1505.04597", "lvl": "摘要·文献信息", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D12"}, {"no": "13", "name": "深度残差网络", "key": "deep-residual-network", "what": "加入输入的残差连接。", "use": "以深层网络优化得到改善的实验证据作为稳定性判断的依据。", "lim": "残差连接并不能消除所有训练不稳定性，也不保证准确率上限。", "ref": "He, Zhang, Ren & Sun (2016; preprint 2015). Deep Residual Learning for Image Recognition. CVPR.", "url": "https://arxiv.org/abs/1512.03385", "lvl": "摘要·文献信息", "vc": "注意", "vn": "已核实 arXiv 1512.03385（2015）。本次检索未能核实 CVPR 2016 会议版的书目信息。", "bib": "D13"}, {"no": "14", "name": "循环神经网络", "key": "rnn", "what": "复用先前隐藏状态的时间序列模型。", "use": "评估其结构是否反映时间上下文，并在概况中包含依赖长度。", "lim": "不应将普通 RNN 与 LSTM 视为相同的稳定性分数。需记录长度、初始化和反向传播截断。", "ref": "Elman (1990). Finding Structure in Time. Cognitive Science, 14(2), 179–211.", "url": "https://doi.org/10.1016/0364-0213(90)90002-E", "lvl": "摘要·文献信息", "vc": "修正", "vn": "原 DOI（10.1207/s15516709cog1402_1）在检索中无法核实，已替换为已核实的 DOI 10.1016/0364-0213(90)90002-E。", "bib": "D14"}, {"no": "15", "name": "长短期记忆网络（LSTM）", "key": "lstm", "what": "记忆单元与门控机制。", "use": "以旨在保持长期信号的结构作为相对于 RNN 的评价依据。", "lim": "并不意味着能够无限记忆长上下文。性能与收敛取决于数据、长度和优化。", "ref": "Hochreiter & Schmidhuber (1997). Long Short-Term Memory. Neural Computation, 9, 1735–1780.", "url": "https://doi.org/10.1162/neco.1997.9.8.1735", "lvl": "未确认原文", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D15"}, {"no": "16", "name": "门控循环单元（GRU）", "key": "gru", "what": "基于更新门和重置门的状态更新。", "use": "在相同隐藏层大小下，需说明与 LSTM 在状态结构与参数数量上的差异。", "lim": "不应仅因结构简单就判定其一定更快或更稳定。", "ref": "Cho et al. (2014). Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation. EMNLP.", "url": "https://arxiv.org/abs/1406.1078", "lvl": "摘要·文献信息", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D16"}, {"no": "17", "name": "回声状态网络", "key": "esn", "what": "固定的循环存储库与可学习的读出层。", "use": "需分别判断读出层学习的简单性与存储库设计的负担。", "lim": "需区分仅由存储库的记忆与稳定条件、谱半径所保证的范围。还需核查原报告的勘误表。", "ref": "Jaeger（2001，含勘误）。The “echo state” approach to analysing and training recurrent neural networks. GMD Report 148.", "url": "https://www.ai.rug.nl/minds/uploads/EchoStatesTechRep.pdf", "lvl": "检索确认", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D17"}, {"no": "18", "name": "液体时间常数网络", "key": "ltc", "what": "时间常数随状态变化的连续时间模型。", "use": "应区分有界动力学等理论性质与时间序列实验，并分别记录。", "lim": "动力学的稳定性与梯度学习的收敛稳定性是不同的概念。需注明数值积分器和时间步长。", "ref": "Hasani, Lechner, Amini, Rus & Grosu (2021; preprint 2020). Liquid Time-constant Networks. AAAI.", "url": "https://arxiv.org/abs/2006.04439", "lvl": "摘要·文献信息", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D18"}, {"no": "19", "name": "神经常微分方程", "key": "neural-ode", "what": "用神经网络表示隐藏状态的导数。", "use": "评价对象是连续深度与自适应数值解法。", "lim": "速度与内存取决于数值容差、函数求值次数和反向传播的实现。不应一概写成常数成本。", "ref": "Chen, Rubanova, Bettencourt & Duvenaud (2018). Neural Ordinary Differential Equations. NeurIPS.", "url": "https://arxiv.org/abs/1806.07366", "lvl": "摘要·文献信息", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D19"}, {"no": "20", "name": "Mamba", "key": "mamba", "what": "输入相关的选择性状态空间模型。", "use": "需区分序列长度的计算特性与选择性信息传递，分别进行评估。", "lim": "吞吐量倍数是原文硬件、长度和实现条件的结果。不应转换为“总是优于所有 Transformer”的排名。", "ref": "Gu & Dao (2024; preprint 2023). Mamba: Linear-Time Sequence Modeling with Selective State Spaces.", "url": "https://arxiv.org/abs/2312.00752", "lvl": "摘要·文献信息", "vc": "注意", "vn": "已核实 arXiv v1 2023-12-01、v2 2024-05-31。未能核实 2024 年会议发表的书目信息。", "bib": "D20"}, {"no": "21", "name": "Transformer", "key": "transformer", "what": "基于自注意力的序列模型。", "use": "以上下文结合和并行训练的结构作为依据进行说明。", "lim": "全注意力的计算量与实际功耗是不同的概念。若无长度、规模、批量和精度信息，不应将 EN 1 写成物理事实。", "ref": "Vaswani et al. (2017). Attention Is All You Need. NeurIPS.", "url": "https://arxiv.org/abs/1706.03762", "lvl": "摘要·文献信息", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D21"}, {"no": "22", "name": "视觉 Transformer", "key": "vit", "what": "将图像块作为词元处理。", "use": "评估包含大规模预训练与迁移条件的图像表示结构。", "lim": "不应将小规模从零训练与大规模预训练模型的微调混入同一稳定性与实用性项目。", "ref": "Dosovitskiy et al. (2021; preprint 2020). An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale. ICLR.", "url": "https://arxiv.org/abs/2010.11929", "lvl": "摘要·文献信息", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D22"}, {"no": "23", "name": "专家混合（MoE）", "key": "moe", "what": "按输入使用部分专家的条件计算。", "use": "区分总参数与激活参数，说明容量与计算量。", "lim": "不应忽略通信、路由和负载均衡成本而一律判定为低成本。此处的资料为 sparse-gated MoE。", "ref": "Shazeer et al. (2017). Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer. ICLR.", "url": "https://arxiv.org/abs/1701.06538", "lvl": "摘要·文献信息", "vc": "注意", "vn": "已核实 arXiv 1701.06538。PDF 标注为“ICLR 2017 审稿中”，本次检索未能核实最终的发表书目信息。", "bib": "D23"}, {"no": "24", "name": "神经图灵机", "key": "ntm", "what": "可微分的外部存储器读写。", "use": "复制、排序等算法学习实验应仅限于相应任务进行说明。", "lim": "不应将原文的初步结果转换为通用推理能力或实际应用普及率。需注明存储器大小与寻址方式。", "ref": "Graves, Wayne & Danihelka (2014). Neural Turing Machines.", "url": "https://arxiv.org/abs/1410.5401", "lvl": "摘要·文献信息", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D24"}, {"no": "25", "name": "图神经网络", "key": "gnn", "what": "结合图邻居信息的模型族。", "use": "若以 GCN 作为代表性实现，需注明归一化、邻居传递和任务。", "lim": "不应仅凭一篇 GCN 论文来评估所有 GNN 的表达力与稳定性。需说明图的规模、深度和采样设置。", "ref": "Kipf & Welling (2017; preprint 2016). Semi-Supervised Classification with Graph Convolutional Networks. ICLR.", "url": "https://arxiv.org/abs/1609.02907", "lvl": "摘要·文献信息", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D25"}, {"no": "26", "name": "自编码器", "key": "autoencoder", "what": "学习输入重建的编码器–解码器。", "use": "在表示与学习的判断中使用潜在维数和重建误差。", "lim": "即使重建效果好，也不意味着分类、解释或生成质量会自动变好。需区分线性 AE 与非线性 AE。", "ref": "Hinton & Salakhutdinov (2006). Reducing the Dimensionality of Data with Neural Networks. Science, 313, 504–507.", "url": "https://doi.org/10.1126/science.1127647", "lvl": "未确认原文", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D26"}, {"no": "27", "name": "变分自编码器（VAE）", "key": "vae", "what": "使用变分推断和重参数化的潜变量模型。", "use": "以概率模型与 ELBO 优化作为结构性依据进行记录。", "lim": "ELBO 的提升与感知质量、分类准确率并不相同。需注明解码器、先验和 KL 权重条件。", "ref": "Kingma & Welling (2014; preprint 2013). Auto-Encoding Variational Bayes. ICLR.", "url": "https://arxiv.org/abs/1312.6114", "lvl": "摘要·文献信息", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D27"}, {"no": "28", "name": "去噪自编码器", "key": "denoising-ae", "what": "从受损输入重建原始输入。", "use": "说明噪声形式与复原目标对表示学习施加的约束。", "lim": "不应将原文基准上的改进一般化为对所有数据和噪声的优势。", "ref": "Vincent, Larochelle, Lajoie, Bengio & Manzagol (2010). Stacked Denoising Autoencoders: Learning Useful Representations in a Deep Network with a Local Denoising Criterion. JMLR, 11, 3371–3408.", "url": "https://jmlr.org/papers/v11/vincent10a.html", "lvl": "摘要·文献信息", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D28"}, {"no": "29", "name": "稀疏自编码器", "key": "sparse-ae", "what": "使用少量潜在激活或稀疏正则化的表示。", "use": "需同时评估稀疏约束的类型、强度和激活率。", "lim": "稀疏激活并不等同于对含义的完全解释或因果性。2006 年的基于能量的表示学习是相关的原型，而非所有 SAE 的相同实现。", "ref": "Ranzato, Poultney, Chopra & LeCun (2006). Efficient Learning of Sparse Representations with an Energy-Based Model. NeurIPS 19.", "url": "https://papers.nips.cc/paper_files/paper/2006/hash/87f4d79e36d68c3031ccf6c55e9bbd39-Abstract.html", "lvl": "检索确认", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D29"}, {"no": "30", "name": "生成对抗网络（GAN）", "key": "gan", "what": "生成器与判别器之间的竞争学习。", "use": "需将对抗目标以及两个模型的相互优化作为稳定性评估条件进行记录。", "lim": "需区分理想理论结果与有限模型和实际优化的成功。模式崩溃的频率需另行实验。", "ref": "Goodfellow et al.（2014）。Generative Adversarial Nets. NeurIPS.（arXiv 标题：Generative Adversarial Networks）", "url": "https://arxiv.org/abs/1406.2661", "lvl": "摘要·文献信息", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D30"}, {"no": "31", "name": "归一化流", "key": "normalizing-flow", "what": "可逆变换与密度计算。", "use": "以 Real NVP 的耦合层为代表性结构，说明精确似然计算的可能性。", "lim": "能够精确计算似然并不意味着准确学习了真实分布。并非所有 flow 的成本都相同。", "ref": "Dinh, Sohl-Dickstein & Bengio, S. (2017; preprint 2016). Density estimation using Real NVP. ICLR.", "url": "https://arxiv.org/abs/1605.08803", "lvl": "摘要·文献信息", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D31"}, {"no": "32", "name": "扩散模型", "key": "diffusion-model", "what": "添加噪声与逆向复原的学习。", "use": "需区分 DDPM 的训练与所选采样器的推断，并分别评估。", "lim": "并非所有模型都必然是1000步。包括DDIM等缩减步数方法中的质量与成本权衡。", "ref": "Ho, Jain & Abbeel (2020). Denoising Diffusion Probabilistic Models. NeurIPS.", "url": "https://arxiv.org/abs/2006.11239", "lvl": "摘要·文献信息", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D32"}, {"no": "33", "name": "马尔可夫链", "key": "markov-chain", "what": "用转移概率描述状态变化的随机过程。", "use": "属于独立于神经网络的基础模型类别。应以状态定义和转移矩阵作为评估单元。", "lim": "神经网络表达力和反向传播稳定性的尺度可能不适用。混合与平稳分布需按另一套标准评估。", "ref": "Norris（1997）。Markov Chains. Cambridge University Press.（用于确认定义的学术专著，并非模型提出的原始文献）", "url": "https://doi.org/10.1017/CBO9780511810633", "lvl": "未确认原文", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D33"}, {"no": "34", "name": "霍普菲尔德网络", "key": "hopfield-network", "what": "基于能量的联想记忆。", "use": "需注明经典离散型的对称连接与更新条件。", "lim": "不应将能量下降的条件推广到所有变体。不应混用现代 Hopfield 与经典型的容量。", "ref": "Hopfield (1982). Neural networks and physical systems with emergent collective computational abilities. PNAS, 79, 2554–2558.", "url": "https://doi.org/10.1073/pnas.79.8.2554", "lvl": "未确认原文", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D34"}, {"no": "35", "name": "玻尔兹曼机", "key": "boltzmann-machine", "what": "基于随机能量的学习。", "use": "需区分概率分布建模与学习时的推断负担。", "lim": "采样、平衡近似和连接结构决定成本。仅凭表示能力不能保证较高的实际性能。", "ref": "Ackley, Hinton & Sejnowski (1985). A Learning Algorithm for Boltzmann Machines. Cognitive Science, 9, 147–169.", "url": "https://doi.org/10.1207/s15516709cog0901_7", "lvl": "未确认原文", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D35"}, {"no": "36", "name": "受限玻尔兹曼机（RBM）", "key": "rbm", "what": "对层内连接加以限制的能量模型。", "use": "需区分条件独立性与对比散度（contrastive divergence）类学习。", "lim": "连接限制并不意味着能立即得到精确的最大似然解。现代应用较少这一现象需另行观察。", "ref": "Hinton (2002). Training Products of Experts by Minimizing Contrastive Divergence. Neural Computation, 14, 1771–1800.", "url": "https://doi.org/10.1162/089976602760128018", "lvl": "未确认原文", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D36"}, {"no": "37", "name": "深度信念网络", "key": "dbn", "what": "使用逐层预训练的深层生成模型。", "use": "逐层学习过程与上层概率模型的结构即其特征。", "lim": "不能认为只是把 RBM 堆叠起来的网络都相同。历史重要性与当前应用程度的评分应分开。", "ref": "Hinton, Osindero & Teh (2006). A Fast Learning Algorithm for Deep Belief Nets. Neural Computation, 18, 1527–1554.", "url": "https://doi.org/10.1162/neco.2006.18.7.1527", "lvl": "未确认原文", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D37"}, {"no": "38", "name": "科霍宁网络", "key": "kohonen-network", "what": "通过竞争学习形成的自组织映射。", "use": "评估将相近输入组织到图上相邻位置的目标。", "lim": "不应直接以分类准确率排序进行评估。需记录地图大小、距离、邻域半径、学习率以及拓扑保持性。", "ref": "Kohonen (1982). Self-organized formation of topologically correct feature maps. Biological Cybernetics, 43, 59–69.", "url": "https://doi.org/10.1007/BF00337288", "lvl": "未确认原文", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D38"}, {"no": "39", "name": "液态状态机", "key": "lsm", "what": "将时间输入转换为动态存储库状态。", "use": "以分离性质与读出层的近似能力作为理论条件进行说明。", "lim": "不能用原论文证明一般准确率低或功耗低这一普遍命题。需指定存储库、读出层与硬件。", "ref": "Maass, Natschläger & Markram (2002). Real-Time Computing Without Stable States: A New Framework for Neural Computation Based on Perturbations. Neural Computation, 14, 2531–2560.", "url": "https://doi.org/10.1162/089976602760407955", "lvl": "未确认原文", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D39"}, {"no": "40", "name": "脉冲神经网络（SNN）", "key": "snn", "what": "利用脉冲时间信息的神经模型族。", "use": "需先指定脉冲编码、神经元模型与学习方法。", "lim": "发放稀疏并不意味着 GPU 模拟也自动低功耗。能耗比较需要设备实测。", "ref": "Maass (1997). Networks of spiking neurons: The third generation of neural network models. Neural Networks, 10(9), 1659–1671.", "url": "https://doi.org/10.1016/S0893-6080(97)00011-7", "lvl": "未确认原文", "vc": "修正", "vn": "修正了 DOI 链接在括号处被截断的问题。卷、期、页码已与书目核对。", "bib": "D40"}, {"no": "41", "name": "布线约束视觉网络", "key": "connectome-constrained", "what": "结合果蝇视觉系统连接信息与任务优化。", "use": "应在使用布线约束与学习进行神经活动预测的范围内进行说明。", "lim": "不应仅凭布线就写成无需学习即可完成。需区分 2024 年视觉系统模型与全脑 LIF 模型。", "ref": "Lappalainen et al. (2024). Connectome-constrained networks predict neural activity across the fly visual system. Nature, 634, 1132–1140.", "url": "https://doi.org/10.1038/s41586-024-07939-3", "lvl": "检索确认", "vc": "OK", "vn": "Nature 634(8036), 1132–1140。摘要中说明，连接信息之外的未知参数是通过任务驱动的深度学习优化确定的 → 因此不写“无需学习即可完成”。", "bib": "D41"}, {"no": "42", "name": "果蝇连接组脑模型", "key": "fly-connectome-lif", "what": "利用连接信息的全脑计算模型。", "use": "需单独记录 LIF、突触假设以及输入输出对应关系。生物学一致性与任务适配性是不同的评估维度。", "lim": "2024 年 Shiu 论文并未验证网站上 2026 年雄性 CNS 与 Minecraft 实现的全部数值。神经元数量、增益以及无需学习的主张，需另行核对实现来源。", "ref": "Shiu et al. (2024). A Drosophila computational brain model reveals sensorimotor processing. Nature, 634, 210–219.", "url": "https://doi.org/10.1038/s41586-024-07763-9", "lvl": "未确认原文", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "bib": "D42"}], "dlleg": [["感知机", 1, 5, 1], ["前馈神经网络", 2, 5, 2], ["径向基函数网络", 2, 4, 1], ["深度前馈神经网络", 4, 4, 4], ["循环神经网络", 3, 2, 2], ["长短期记忆网络（LSTM）", 4, 4, 3], ["门控循环单元（GRU）", 4, 4, 3], ["自编码器", 3, 4, 3], ["变分自编码器（VAE）", 4, 3, 4], ["去噪自编码器", 3, 4, 3], ["稀疏自编码器", 3, 3, 4], ["马尔可夫链", 1, 5, 2], ["霍普菲尔德网络", 2, 3, 1], ["玻尔兹曼机", 3, 1, 1], ["受限玻尔兹曼机（RBM）", 3, 2, 1], ["深度信念网络", 4, 2, 1], ["深度卷积神经网络", 5, 4, 4], ["反卷积神经网络", 4, 3, 3], ["卷积逆图形网络", 4, 2, 1], ["生成对抗网络（GAN）", 5, 1, 3], ["液态状态机", 3, 2, 1], ["极限学习机", 2, 5, 1], ["回声状态网络", 3, 4, 2], ["深度残差网络", 5, 5, 5], ["科霍宁网络", 2, 4, 2], ["支持向量机", 3, 5, 3], ["神经图灵机", 4, 1, 1]], "bib": [{"id": "ESL", "kind": "ml", "short": "Hastie·Tibshirani·Friedman (2009)", "full": "Hastie, T., Tibshirani, R., & Friedman, J. (2009). The Elements of Statistical Learning (2nd ed.). Springer.", "url": "https://doi.org/10.1007/978-0-387-84858-7", "vc": "OK", "vn": "", "role": "", "chk": "2026-11-15"}, {"id": "HK70", "kind": "ml", "short": "Hoerl·Kennard (1970)", "full": "Hoerl, A. E., & Kennard, R. W. (1970). Ridge regression: Biased estimation for nonorthogonal problems. Technometrics, 12(1), 55–67.", "url": "https://doi.org/10.1080/00401706.1970.10488634", "vc": "OK", "vn": "", "role": "", "chk": "2026-11-15"}, {"id": "T96", "kind": "ml", "short": "Tibshirani (1996)", "full": "Tibshirani, R. (1996). Regression shrinkage and selection via the lasso. JRSS Series B, 58(1), 267–288.", "url": "https://doi.org/10.1111/j.2517-6161.1996.tb02080.x", "vc": "OK", "vn": "", "role": "", "chk": "2026-11-15"}, {"id": "C58", "kind": "ml", "short": "Cox (1958)", "full": "Cox, D. R. (1958). The regression analysis of binary sequences. JRSS Series B, 20(2), 215–242.", "url": "https://doi.org/10.1111/j.2517-6161.1958.tb00292.x", "vc": "注意", "vn": "包括讨论在内为第 215–242 页。也有索引仅列出正文第 215–232 页。", "role": "", "chk": "2026-11-15"}, {"id": "F36", "kind": "ml", "short": "Fisher (1936)", "full": "Fisher, R. A. (1936). The use of multiple measurements in taxonomic problems. Annals of Eugenics, 7(2), 179–188.", "url": "https://doi.org/10.1111/j.1469-1809.1936.tb02137.x", "vc": "OK", "vn": "", "role": "", "chk": "2026-11-15"}, {"id": "CH67", "kind": "ml", "short": "Cover·Hart (1967)", "full": "Cover, T., & Hart, P. (1967). Nearest neighbor pattern classification. IEEE Trans. Information Theory, 13(1), 21–27.", "url": "https://doi.org/10.1109/TIT.1967.1053964", "vc": "OK", "vn": "", "role": "", "chk": "2026-11-15"}, {"id": "CV95", "kind": "ml", "short": "Cortes·Vapnik (1995)", "full": "Cortes, C., & Vapnik, V. (1995). Support-vector networks. Machine Learning, 20(3), 273–297.", "url": "https://doi.org/10.1007/BF00994018", "vc": "OK", "vn": "", "role": "", "chk": "2026-11-15"}, {"id": "BGV92", "kind": "ml", "short": "Boser·Guyon·Vapnik (1992)", "full": "Boser, B. E., Guyon, I. M., & Vapnik, V. N. (1992). A training algorithm for optimal margin classifiers. COLT '92, 144–152.", "url": "https://doi.org/10.1145/130385.130401", "vc": "OK", "vn": "", "role": "", "chk": "2026-11-15"}, {"id": "DP97", "kind": "ml", "short": "Domingos·Pazzani (1997)", "full": "Domingos, P., & Pazzani, M. (1997). On the optimality of the simple Bayesian classifier under zero-one loss. Machine Learning, 29(2–3), 103–130.", "url": "https://doi.org/10.1023/A:1007413511361", "vc": "OK", "vn": "", "role": "", "chk": "2026-11-15"}, {"id": "RW06", "kind": "ml", "short": "Rasmussen·Williams (2006)", "full": "Rasmussen, C. E., & Williams, C. K. I. (2006). Gaussian Processes for Machine Learning. MIT Press. ISBN 0-262-18253-X.", "url": "https://gaussianprocess.org/gpml/", "vc": "OK", "vn": "", "role": "", "chk": "2026-11-15"}, {"id": "CART", "kind": "ml", "short": "Breiman 等（1984）", "full": "Breiman, L., Friedman, J. H., Olshen, R. A., & Stone, C. J. (1984). Classification and Regression Trees. Wadsworth.", "url": "", "vc": "OK", "vn": "图书。已核实 1984 年 Wadsworth 初版（ISBN 978-0412048418 为重印版）。无官方 DOI。", "role": "", "chk": "2026-11-15"}, {"id": "B01", "kind": "ml", "short": "Breiman (2001)", "full": "Breiman, L. (2001). Random forests. Machine Learning, 45(1), 5–32.", "url": "https://doi.org/10.1023/A:1010933404324", "vc": "OK", "vn": "", "role": "", "chk": "2026-11-15"}, {"id": "GEW06", "kind": "ml", "short": "Geurts·Ernst·Wehenkel (2006)", "full": "Geurts, P., Ernst, D., & Wehenkel, L. (2006). Extremely randomized trees. Machine Learning, 63(1), 3–42.", "url": "https://doi.org/10.1007/s10994-006-6226-1", "vc": "OK", "vn": "", "role": "", "chk": "2026-11-15"}, {"id": "FS97", "kind": "ml", "short": "Freund·Schapire (1997)", "full": "Freund, Y., & Schapire, R. E. (1997). A decision-theoretic generalization of on-line learning and an application to boosting. JCSS, 55(1), 119–139.", "url": "https://doi.org/10.1006/jcss.1997.1504", "vc": "OK", "vn": "", "role": "", "chk": "2026-11-15"}, {"id": "F01", "kind": "ml", "short": "Friedman (2001)", "full": "Friedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. Annals of Statistics, 29(5), 1189–1232.", "url": "https://doi.org/10.1214/aos/1013203451", "vc": "OK", "vn": "", "role": "", "chk": "2026-11-15"}, {"id": "CG16", "kind": "ml", "short": "Chen·Guestrin (2016)", "full": "Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. KDD '16, 785–794.", "url": "https://doi.org/10.1145/2939672.2939785", "vc": "OK", "vn": "", "role": "", "chk": "2026-11-15"}, {"id": "K17", "kind": "ml", "short": "Ke 等（2017）", "full": "Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., & Liu, T.-Y. (2017). LightGBM: A highly efficient gradient boosting decision tree. NIPS 30, 3146–3154.", "url": "https://papers.nips.cc/paper/6907-lightgbm-a-highly-efficient-gradient-boosting-decision-tree", "vc": "OK", "vn": "", "role": "", "chk": "2026-11-15"}, {"id": "P18", "kind": "ml", "short": "Prokhorenkova 等（2018）", "full": "Prokhorenkova, L., Gusev, G., Vorobev, A., Dorogush, A. V., & Gulin, A. (2018). CatBoost: Unbiased boosting with categorical features. NeurIPS 31.", "url": "https://proceedings.neurips.cc/paper/2018/hash/14491b756b3a51daac41c24863285549-Abstract.html", "vc": "OK", "vn": "", "role": "", "chk": "2026-11-15"}, {"id": "L82", "kind": "ml", "short": "Lloyd (1982)", "full": "Lloyd, S. P. (1982). Least squares quantization in PCM. IEEE Trans. Information Theory, 28(2), 129–137.", "url": "https://doi.org/10.1109/TIT.1982.1056489", "vc": "OK", "vn": "", "role": "", "chk": "2026-11-15"}, {"id": "W63", "kind": "ml", "short": "Ward (1963)", "full": "Ward, J. H. (1963). Hierarchical grouping to optimize an objective function. JASA, 58(301), 236–244.", "url": "https://doi.org/10.1080/01621459.1963.10500845", "vc": "OK", "vn": "", "role": "", "chk": "2026-11-15"}, {"id": "E96", "kind": "ml", "short": "Ester 等（1996）", "full": "Ester, M., Kriegel, H.-P., Sander, J., & Xu, X. (1996). A density-based algorithm for discovering clusters in large spatial databases with noise. KDD-96, 226–231.", "url": "", "vc": "OK", "vn": "已核实会议书目（KDD-96，第 226–231 页，AAAI Press）。无官方 DOI。", "role": "", "chk": "2026-11-15"}, {"id": "DLR77", "kind": "ml", "short": "Dempster·Laird·Rubin (1977)", "full": "Dempster, A. P., Laird, N. M., & Rubin, D. B. (1977). Maximum likelihood from incomplete data via the EM algorithm. JRSS Series B, 39(1), 1–38.", "url": "https://doi.org/10.2307/2984875", "vc": "OK", "vn": "已核实卷、期、页码以及 JSTOR DOI 10.2307/2984875。", "role": "", "chk": "2026-11-15"}, {"id": "P01", "kind": "ml", "short": "Pearson (1901)", "full": "Pearson, K. (1901). On lines and planes of closest fit to systems of points in space. Philosophical Magazine, 2(11), 559–572.", "url": "https://doi.org/10.1080/14786440109462720", "vc": "OK", "vn": "", "role": "", "chk": "2026-11-15"}, {"id": "MH08", "kind": "ml", "short": "van der Maaten·Hinton (2008)", "full": "van der Maaten, L., & Hinton, G. (2008). Visualizing data using t-SNE. JMLR, 9(86), 2579–2605.", "url": "https://jmlr.org/papers/v9/vandermaaten08a.html", "vc": "OK", "vn": "", "role": "", "chk": "2026-11-15"}, {"id": "MHM18", "kind": "ml", "short": "McInnes·Healy·Melville (2018)", "full": "McInnes, L., Healy, J., & Melville, J. (2018; v3 2020). UMAP: Uniform manifold approximation and projection for dimension reduction. arXiv:1802.03426.", "url": "https://arxiv.org/abs/1802.03426", "vc": "OK", "vn": "", "role": "", "chk": "2026-11-15"}, {"id": "LTZ08", "kind": "ml", "short": "Liu·Ting·Zhou (2008)", "full": "Liu, F. T., Ting, K. M., & Zhou, Z.-H. (2008). Isolation forest. ICDM 2008, 413–422.", "url": "https://doi.org/10.1109/ICDM.2008.17", "vc": "OK", "vn": "", "role": "", "chk": "2026-11-15"}, {"id": "RHW86", "kind": "ml", "short": "Rumelhart·Hinton·Williams (1986)", "full": "Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986). Learning representations by back-propagating errors. Nature, 323, 533–536.", "url": "https://doi.org/10.1038/323533a0", "vc": "OK", "vn": "", "role": "", "chk": "2026-11-15"}, {"id": "D01", "kind": "dl", "short": "Rosenblatt (1958)", "full": "Rosenblatt (1958). The perceptron: A probabilistic model for information storage and organization in the brain. Psychological Review, 65, 386–408.", "url": "https://doi.org/10.1037/h0042519", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "感知机", "chk": "2026-11-15"}, {"id": "D02", "kind": "dl", "short": "Hornik, Stinchcombe & White (1989)", "full": "Hornik, Stinchcombe & White (1989). Multilayer feedforward networks are universal approximators. Neural Networks, 2(5), 359–366.", "url": "https://doi.org/10.1016/0893-6080(89)90020-8", "vc": "修正", "vn": "修正了 DOI 链接在括号处被截断的问题。卷、期、页码已与书目核对。", "role": "前馈神经网络", "chk": "2026-11-15"}, {"id": "D03", "kind": "dl", "short": "Park & Sandberg (1991)", "full": "Park & Sandberg (1991). Universal Approximation Using Radial-Basis-Function Networks. Neural Computation, 3, 246–257.", "url": "https://doi.org/10.1162/neco.1991.3.2.246", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "径向基函数网络", "chk": "2026-11-15"}, {"id": "D04", "kind": "dl", "short": "Rumelhart, Hinton & Williams (1986)", "full": "Rumelhart, Hinton & Williams (1986). Learning representations by back-propagating errors. Nature, 323, 533–536.", "url": "https://doi.org/10.1038/323533a0", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "深度前馈神经网络", "chk": "2026-11-15"}, {"id": "D05", "kind": "dl", "short": "Cortes & Vapnik (1995)", "full": "Cortes & Vapnik (1995). Support-vector networks. Machine Learning, 20, 273–297.", "url": "https://doi.org/10.1007/BF00994018", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "支持向量机", "chk": "2026-11-15"}, {"id": "D06", "kind": "dl", "short": "Huang, Zhu & Siew (2006)", "full": "Huang, Zhu & Siew (2006). Extreme learning machine: Theory and applications. Neurocomputing, 70, 489–501.", "url": "https://doi.org/10.1016/j.neucom.2005.12.126", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "极限学习机", "chk": "2026-11-15"}, {"id": "D07", "kind": "dl", "short": "Liu et al.（2024；arXiv 修订于 2025）", "full": "Liu et al.（2024；arXiv 修订于 2025）。KAN: Kolmogorov-Arnold Networks.", "url": "https://arxiv.org/abs/2404.19756", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "柯尔莫哥洛夫–阿诺德网络", "chk": "2026-11-15"}, {"id": "D08", "kind": "dl", "short": "LeCun, Bottou, Bengio & Haffner (1998)", "full": "LeCun, Bottou, Bengio & Haffner (1998). Gradient-based learning applied to document recognition. Proceedings of the IEEE, 86, 2278–2324.", "url": "https://doi.org/10.1109/5.726791", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "深度卷积神经网络", "chk": "2026-11-15"}, {"id": "D09", "kind": "dl", "short": "Zeiler, Krishnan, Taylor & Fergus (2010)", "full": "Zeiler, Krishnan, Taylor & Fergus (2010). Deconvolutional Networks. CVPR, 2528–2535.", "url": "https://doi.org/10.1109/CVPR.2010.5539957", "vc": "OK", "vn": "已核实 CVPR 2010 第 2528–2535 页及 DOI。链接已由作者 PDF 改为 DOI。", "role": "反卷积神经网络", "chk": "2026-11-15"}, {"id": "D10", "kind": "dl", "short": "Kulkarni, Whitney, Kohli & Tenenbaum (2015)", "full": "Kulkarni, Whitney, Kohli & Tenenbaum (2015). Deep Convolutional Inverse Graphics Network.", "url": "https://arxiv.org/abs/1503.03167", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "卷积逆图形网络", "chk": "2026-11-15"}, {"id": "D11", "kind": "dl", "short": "Sabour, Frosst & Hinton (2017)", "full": "Sabour, Frosst & Hinton (2017). Dynamic Routing Between Capsules. NeurIPS.", "url": "https://arxiv.org/abs/1710.09829", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "胶囊网络", "chk": "2026-11-15"}, {"id": "D12", "kind": "dl", "short": "Ronneberger, Fischer & Brox (2015)", "full": "Ronneberger, Fischer & Brox (2015). U-Net: Convolutional Networks for Biomedical Image Segmentation. MICCAI.", "url": "https://arxiv.org/abs/1505.04597", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "U-Net", "chk": "2026-11-15"}, {"id": "D13", "kind": "dl", "short": "He, Zhang, Ren & Sun (2016; preprint 2015)", "full": "He, Zhang, Ren & Sun (2016; preprint 2015). Deep Residual Learning for Image Recognition. CVPR.", "url": "https://arxiv.org/abs/1512.03385", "vc": "注意", "vn": "已核实 arXiv 1512.03385（2015）。本次检索未能核实 CVPR 2016 会议版的书目信息。", "role": "深度残差网络", "chk": "2026-11-15"}, {"id": "D14", "kind": "dl", "short": "Elman (1990)", "full": "Elman (1990). Finding Structure in Time. Cognitive Science, 14(2), 179–211.", "url": "https://doi.org/10.1016/0364-0213(90)90002-E", "vc": "修正", "vn": "原 DOI（10.1207/s15516709cog1402_1）在检索中无法核实，已替换为已核实的 DOI 10.1016/0364-0213(90)90002-E。", "role": "循环神经网络", "chk": "2026-11-15"}, {"id": "D15", "kind": "dl", "short": "Hochreiter & Schmidhuber (1997)", "full": "Hochreiter & Schmidhuber (1997). Long Short-Term Memory. Neural Computation, 9, 1735–1780.", "url": "https://doi.org/10.1162/neco.1997.9.8.1735", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "长短期记忆网络（LSTM）", "chk": "2026-11-15"}, {"id": "D16", "kind": "dl", "short": "Cho et al. (2014)", "full": "Cho et al. (2014). Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation. EMNLP.", "url": "https://arxiv.org/abs/1406.1078", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "门控循环单元（GRU）", "chk": "2026-11-15"}, {"id": "D17", "kind": "dl", "short": "Jaeger（2001，含勘误）", "full": "Jaeger（2001，含勘误）。The “echo state” approach to analysing and training recurrent neural networks. GMD Report 148.", "url": "https://www.ai.rug.nl/minds/uploads/EchoStatesTechRep.pdf", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "回声状态网络", "chk": "2026-11-15"}, {"id": "D18", "kind": "dl", "short": "Hasani, Lechner, Amini, Rus & Grosu (2021; preprint 2020)", "full": "Hasani, Lechner, Amini, Rus & Grosu (2021; preprint 2020). Liquid Time-constant Networks. AAAI.", "url": "https://arxiv.org/abs/2006.04439", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "液体时间常数网络", "chk": "2026-11-15"}, {"id": "D19", "kind": "dl", "short": "Chen, Rubanova, Bettencourt & Duvenaud (2018)", "full": "Chen, Rubanova, Bettencourt & Duvenaud (2018). Neural Ordinary Differential Equations. NeurIPS.", "url": "https://arxiv.org/abs/1806.07366", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "神经常微分方程", "chk": "2026-11-15"}, {"id": "D20", "kind": "dl", "short": "Gu & Dao (2024; preprint 2023)", "full": "Gu & Dao (2024; preprint 2023). Mamba: Linear-Time Sequence Modeling with Selective State Spaces.", "url": "https://arxiv.org/abs/2312.00752", "vc": "注意", "vn": "已核实 arXiv v1 2023-12-01、v2 2024-05-31。未能核实 2024 年会议发表的书目信息。", "role": "Mamba", "chk": "2026-11-15"}, {"id": "D21", "kind": "dl", "short": "Vaswani et al. (2017)", "full": "Vaswani et al. (2017). Attention Is All You Need. NeurIPS.", "url": "https://arxiv.org/abs/1706.03762", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "Transformer", "chk": "2026-11-15"}, {"id": "D22", "kind": "dl", "short": "Dosovitskiy et al. (2021; preprint 2020)", "full": "Dosovitskiy et al. (2021; preprint 2020). An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale. ICLR.", "url": "https://arxiv.org/abs/2010.11929", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "视觉 Transformer", "chk": "2026-11-15"}, {"id": "D23", "kind": "dl", "short": "Shazeer et al. (2017)", "full": "Shazeer et al. (2017). Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer. ICLR.", "url": "https://arxiv.org/abs/1701.06538", "vc": "注意", "vn": "已核实 arXiv 1701.06538。PDF 标注为“ICLR 2017 审稿中”，本次检索未能核实最终的发表书目信息。", "role": "专家混合（MoE）", "chk": "2026-11-15"}, {"id": "D24", "kind": "dl", "short": "Graves, Wayne & Danihelka (2014)", "full": "Graves, Wayne & Danihelka (2014). Neural Turing Machines.", "url": "https://arxiv.org/abs/1410.5401", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "神经图灵机", "chk": "2026-11-15"}, {"id": "D25", "kind": "dl", "short": "Kipf & Welling (2017; preprint 2016)", "full": "Kipf & Welling (2017; preprint 2016). Semi-Supervised Classification with Graph Convolutional Networks. ICLR.", "url": "https://arxiv.org/abs/1609.02907", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "图神经网络", "chk": "2026-11-15"}, {"id": "D26", "kind": "dl", "short": "Hinton & Salakhutdinov (2006)", "full": "Hinton & Salakhutdinov (2006). Reducing the Dimensionality of Data with Neural Networks. Science, 313, 504–507.", "url": "https://doi.org/10.1126/science.1127647", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "自编码器", "chk": "2026-11-15"}, {"id": "D27", "kind": "dl", "short": "Kingma & Welling (2014; preprint 2013)", "full": "Kingma & Welling (2014; preprint 2013). Auto-Encoding Variational Bayes. ICLR.", "url": "https://arxiv.org/abs/1312.6114", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "变分自编码器（VAE）", "chk": "2026-11-15"}, {"id": "D28", "kind": "dl", "short": "Vincent, Larochelle, Lajoie, Bengio & Manzagol (2010)", "full": "Vincent, Larochelle, Lajoie, Bengio & Manzagol (2010). Stacked Denoising Autoencoders: Learning Useful Representations in a Deep Network with a Local Denoising Criterion. JMLR, 11, 3371–3408.", "url": "https://jmlr.org/papers/v11/vincent10a.html", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "去噪自编码器", "chk": "2026-11-15"}, {"id": "D29", "kind": "dl", "short": "Ranzato, Poultney, Chopra & LeCun (2006)", "full": "Ranzato, Poultney, Chopra & LeCun (2006). Efficient Learning of Sparse Representations with an Energy-Based Model. NeurIPS 19.", "url": "https://papers.nips.cc/paper_files/paper/2006/hash/87f4d79e36d68c3031ccf6c55e9bbd39-Abstract.html", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "稀疏自编码器", "chk": "2026-11-15"}, {"id": "D30", "kind": "dl", "short": "Goodfellow et al. (2014)", "full": "Goodfellow et al.（2014）。Generative Adversarial Nets. NeurIPS.（arXiv 标题：Generative Adversarial Networks）", "url": "https://arxiv.org/abs/1406.2661", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "生成对抗网络（GAN）", "chk": "2026-11-15"}, {"id": "D31", "kind": "dl", "short": "Dinh, Sohl-Dickstein & Bengio, S. (2017; preprint 2016)", "full": "Dinh, Sohl-Dickstein & Bengio, S. (2017; preprint 2016). Density estimation using Real NVP. ICLR.", "url": "https://arxiv.org/abs/1605.08803", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "归一化流", "chk": "2026-11-15"}, {"id": "D32", "kind": "dl", "short": "Ho, Jain & Abbeel (2020)", "full": "Ho, Jain & Abbeel (2020). Denoising Diffusion Probabilistic Models. NeurIPS.", "url": "https://arxiv.org/abs/2006.11239", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "扩散模型", "chk": "2026-11-15"}, {"id": "D33", "kind": "dl", "short": "Norris (1997)", "full": "Norris（1997）。Markov Chains. Cambridge University Press.（用于确认定义的学术专著，并非模型提出的原始文献）", "url": "https://doi.org/10.1017/CBO9780511810633", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "马尔可夫链", "chk": "2026-11-15"}, {"id": "D34", "kind": "dl", "short": "Hopfield (1982)", "full": "Hopfield (1982). Neural networks and physical systems with emergent collective computational abilities. PNAS, 79, 2554–2558.", "url": "https://doi.org/10.1073/pnas.79.8.2554", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "霍普菲尔德网络", "chk": "2026-11-15"}, {"id": "D35", "kind": "dl", "short": "Ackley, Hinton & Sejnowski (1985)", "full": "Ackley, Hinton & Sejnowski (1985). A Learning Algorithm for Boltzmann Machines. Cognitive Science, 9, 147–169.", "url": "https://doi.org/10.1207/s15516709cog0901_7", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "玻尔兹曼机", "chk": "2026-11-15"}, {"id": "D36", "kind": "dl", "short": "Hinton (2002)", "full": "Hinton (2002). Training Products of Experts by Minimizing Contrastive Divergence. Neural Computation, 14, 1771–1800.", "url": "https://doi.org/10.1162/089976602760128018", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "受限玻尔兹曼机（RBM）", "chk": "2026-11-15"}, {"id": "D37", "kind": "dl", "short": "Hinton, Osindero & Teh (2006)", "full": "Hinton, Osindero & Teh (2006). A Fast Learning Algorithm for Deep Belief Nets. Neural Computation, 18, 1527–1554.", "url": "https://doi.org/10.1162/neco.2006.18.7.1527", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "深度信念网络", "chk": "2026-11-15"}, {"id": "D38", "kind": "dl", "short": "Kohonen (1982)", "full": "Kohonen (1982). Self-organized formation of topologically correct feature maps. Biological Cybernetics, 43, 59–69.", "url": "https://doi.org/10.1007/BF00337288", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "科霍宁网络", "chk": "2026-11-15"}, {"id": "D39", "kind": "dl", "short": "Maass, Natschläger & Markram (2002)", "full": "Maass, Natschläger & Markram (2002). Real-Time Computing Without Stable States: A New Framework for Neural Computation Based on Perturbations. Neural Computation, 14, 2531–2560.", "url": "https://doi.org/10.1162/089976602760407955", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "液态状态机", "chk": "2026-11-15"}, {"id": "D40", "kind": "dl", "short": "Maass (1997)", "full": "Maass (1997). Networks of spiking neurons: The third generation of neural network models. Neural Networks, 10(9), 1659–1671.", "url": "https://doi.org/10.1016/S0893-6080(97)00011-7", "vc": "修正", "vn": "修正了 DOI 链接在括号处被截断的问题。卷、期、页码已与书目核对。", "role": "脉冲神经网络（SNN）", "chk": "2026-11-15"}, {"id": "D41", "kind": "dl", "short": "Lappalainen et al. (2024)", "full": "Lappalainen et al. (2024). Connectome-constrained networks predict neural activity across the fly visual system. Nature, 634, 1132–1140.", "url": "https://doi.org/10.1038/s41586-024-07939-3", "vc": "OK", "vn": "Nature 634(8036), 1132–1140。摘要中说明，连接信息之外的未知参数是通过任务驱动的深度学习优化确定的 → 因此不写“无需学习即可完成”。", "role": "布线约束视觉网络", "chk": "2026-11-15"}, {"id": "D42", "kind": "dl", "short": "Shiu et al. (2024)", "full": "Shiu et al. (2024). A Drosophila computational brain model reveals sensorimotor processing. Nature, 634, 210–219.", "url": "https://doi.org/10.1038/s41586-024-07763-9", "vc": "OK", "vn": "作者、标题、年份、期刊（会议）、卷期、页码或 arXiv 编号需与出版社和索引页核对一致。", "role": "果蝇连接组脑模型", "chk": "2026-11-15"}, {"id": "R1", "kind": "method", "short": "OECD/EU/EC-JRC (2008)", "full": "OECD, European Union, & EC-JRC (2008). Handbook on Constructing Composite Indicators: Methodology and User Guide. OECD Publishing.", "url": "https://doi.org/10.1787/9789264043466-en", "vc": "OK", "vn": "已核实 DOI、JRC47008 与第 162 页。", "role": "综合指标设计原则", "chk": "2026-11-15"}, {"id": "R2", "kind": "method", "short": "Lipton (2016)", "full": "Lipton, Z. C.（2016；arXiv v3 2017）。The Mythos of Model Interpretability. arXiv:1606.03490. ICML WHI 2016 研讨会报告。", "url": "https://arxiv.org/abs/1606.03490", "vc": "OK", "vn": "", "role": "可解释性的区分", "chk": "2026-11-15"}, {"id": "R3", "kind": "method", "short": "Doshi-Velez·Kim (2017)", "full": "Doshi-Velez, F., & Kim, B. (2017). Towards a Rigorous Science of Interpretable Machine Learning. arXiv:1702.08608.", "url": "https://arxiv.org/abs/1702.08608", "vc": "OK", "vn": "", "role": "可解释性评估类别", "chk": "2026-11-15"}, {"id": "R4", "kind": "method", "short": "Henderson 等（2018）", "full": "Henderson, P., Islam, R., Bachman, P., Pineau, J., Precup, D., & Meger, D. (2018). Deep Reinforcement Learning That Matters. AAAI-18, 32(1), 3207–3214.", "url": "https://doi.org/10.1609/aaai.v32i1.11694", "vc": "OK", "vn": "", "role": "可复现性与重复实验", "chk": "2026-11-15"}, {"id": "R5", "kind": "method", "short": "Kalliamvakou 等（2014）", "full": "Kalliamvakou, E., Gousios, G., Blincoe, K., Singer, L., German, D. M., & Damian, D. (2014). The Promises and Perils of Mining GitHub. MSR 2014, 92–101.", "url": "https://doi.org/10.1145/2597073.2597074", "vc": "OK", "vn": "", "role": "GitHub 数据的陷阱", "chk": "2026-11-15"}, {"id": "R6", "kind": "method", "short": "Cohen (1968)", "full": "Cohen, J. (1968). Weighted kappa: Nominal scale agreement with provision for scaled disagreement or partial credit. Psychological Bulletin, 70(4), 213–220.", "url": "https://doi.org/10.1037/h0026256", "vc": "OK", "vn": "", "role": "评估者一致性", "chk": "2026-11-15"}, {"id": "R7", "kind": "method", "short": "Demšar (2006)", "full": "Demšar, J. (2006). Statistical Comparisons of Classifiers over Multiple Data Sets. JMLR, 7(1), 1–30.", "url": "https://jmlr.org/papers/v7/demsar06a.html", "vc": "OK", "vn": "", "role": "多数据集比较", "chk": "2026-11-15"}, {"id": "S1", "kind": "extra", "short": "Song·Meng·Ermon (2021)", "full": "Song, J., Meng, C., & Ermon, S. (2021). Denoising Diffusion Implicit Models. ICLR 2021. arXiv:2010.02502.", "url": "https://arxiv.org/abs/2010.02502", "vc": "OK", "vn": "", "role": "扩散模型步数补充", "chk": "2026-11-15"}, {"id": "S2", "kind": "extra", "short": "scikit-learn User Guide", "full": "scikit-learn developers. User Guide §1.1, 1.2, 1.4, 1.6, 1.7, 1.9, 1.10, 1.11, 1.17, 2.1, 2.2.9, 2.3, 2.5, 2.7.", "url": "https://scikit-learn.org/stable/user_guide.html", "vc": "OK", "vn": "核对章节标题与编号。stable 地址随版本会变化。", "role": "实现事实（机器学习 27 种）", "chk": "2026-11-15"}, {"id": "S3", "kind": "extra", "short": "LightGBM 文档", "full": "LightGBM documentation, \"Features\" (histogram, leaf-wise, optimal split for categorical features).", "url": "https://lightgbm.readthedocs.io/en/stable/Features.html", "vc": "OK", "vn": "", "role": "LightGBM 实现事实", "chk": "2026-11-15"}, {"id": "S4", "kind": "extra", "short": "CatBoost 文档", "full": "CatBoost documentation, \"Categorical features\" · \"Transforming categorical features to numerical features\".", "url": "https://catboost.ai/docs/en/features/categorical-features", "vc": "OK", "vn": "", "role": "CatBoost 实现事实", "chk": "2026-11-15"}], "vstat": {"total": 80, "ok": 73, "warn": 4, "fix": 3, "date": "2026-11-15"}}</script>
+<script>
+const D=JSON.parse(document.getElementById("data").textContent);
+const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+const BIB={};D.bib.forEach(b=>BIB[b.id]=b);
+const VC={"OK":"t-ok","주의":"t-s","수정":"t-x"};
+const mark=v=>v==="OK"?"✓":(v==="注意"?"⚠":"✎");
+const link=(b,txt)=>b.url?`<a href="${esc(b.url)}">${esc(txt)}</a>`:esc(txt);
+const roleTag=r=>{const k=r.startsWith("原典")?"原典":(r.startsWith("教科书")||r.startsWith("教科书整理")?"教科书":"代表研究");return `<span class="tag ${k==="원전"?"t-j":"t-n"}">${k}</span>`};
+
+/* 판 전환 */
+
+function setV(v,push){if(v!=="pub"&&v!=="ins")v="pub";document.body.dataset.v=v;
+ document.querySelectorAll("button[data-v]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)));
+ try{localStorage.setItem("atlasCriteriaV",v)}catch(e){}
+ if(push){const u=new URL(location.href);u.searchParams.set("v",v);history.replaceState(null,"",u)}
+ if(typeof MathJax!=="undefined"&&MathJax.typesetPromise&&v==="ins")MathJax.typesetPromise();}
+document.querySelectorAll("button[data-v]").forEach(b=>b.addEventListener("click",()=>setV(b.dataset.v,true)));
+let v0=new URLSearchParams(location.search).get("v");
+if(!v0){try{v0=localStorage.getItem("atlasCriteriaV")}catch(e){}}
+setV(v0||"pub",false);
+
+/* 일반인: 머신러닝 카드 */
+const bars=(n)=>`<span class="cells">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span>`;
+document.getElementById("pubML").innerHTML=D.ml.map(m=>{const b=BIB[m.bib];return `\n<div class="mc"><div class="t"><span>${m.no}</span><b>${esc(m.name)}</b></div>\n<p>${esc(m.plain)}</p>\n<div class="mbars"><span>表达力</span>${bars(m.legacy[0])}<span>解释易度</span>${bars(m.legacy[1])}<span>易用性</span>${bars(m.legacy[2])}<span>适用度</span><span>未测量</span></div>\n<div class="ref">${roleTag(m.role)} ${link(b,b.short)} <span title="文献验证 ${b.vc}">${mark(b.vc)}</span>${m.rnote?`<br><small style="color:var(--muted)">${esc(m.rnote)}</small>`:""}</div></div>`}).join("");
+
+/* 일반인: 신경망 목록 */
+document.getElementById("pubDL").innerHTML=D.dl.map(m=>`\n<div class="dlrow"><span class="no">${m.no}</span><div><b>${esc(m.name)}</b><span class="k">${esc(m.key)}</span><p>${md(m.what)}</p>\n<div class="ref">出发点 · ${link(BIB[m.bib],m.ref)} <span title="文献验证 ${m.vc}">${mark(m.vc)}</span></div></div></div>`).join("");
+
+/* 일반인: 고친 곳 */
+document.getElementById("pubFix").innerHTML=D.bib.filter(b=>b.vc!=="OK").sort((a,b)=>(a.vc==="修正"?0:1)-(b.vc==="修正"?0:1)).map(b=>`<li><span class="tag ${VC[b.vc]}">${b.vc==="수정"?"고침":"주의"}</span> <b>${esc(b.short)}</b> — ${esc(b.vn)}</li>`).join("");
+
+/* 일반인: 출처 목록 */
+const GRP=[["ml","机器学习 27 种的出发点"],["dl","神经网络 42 项的出发点"],["method","判断方法的依据"],["extra","补充资料·官方文档"]];
+document.getElementById("bibPub").innerHTML=GRP.map(([k,t])=>`<h3>${t}</h3><ol>${D.bib.filter(b=>b.kind===k).map(b=>`<li>${link(b,b.full)} <span title="서지 검증 ${b.vc}">${mark(b.vc)}</span></li>`).join("")}</ol>`).join("");
+
+/* 교수자: 머신러닝 상세 */
+const AX=["表达能力","可解释性","易用性","当前应用度"];
+const st=a=>a==="当前应用度"?'<span class="tag t-n">not-measured</span>':'<span class="tag t-j">author-judgment</span>';
+document.getElementById("mlList").innerHTML=D.ml.map(m=>{const b=BIB[m.bib];return `\n<details class="model"><summary><span class="no">${m.no}</span><span class="nm">${esc(m.name)}</span>\n<span class="legacy" aria-label="原有评分 ${m.legacy.join(", ")}">${m.legacy.slice(0,3).join(" / ")} / <s>${m.legacy[3]}</s> <span class="tag t-n">适用度未测量</span></span></summary>\n<div class="body"><p class="src">实现事实 · <a href="${esc(m.url)}">${esc(m.src)}</a><br>出发点研究 · ${roleTag(m.role)} <span style="font-size:12.5px;color:var(--muted)">${esc(m.role)}</span> · ${link(b,b.full)} <span class="tag ${VC[b.vc]}">${b.vc}</span>${m.rnote?`<br><small style="color:var(--muted)">${esc(m.rnote)}</small>`:""}${b.vc!=="OK"?`<br><small style="color:var(--warn)">${esc(b.vn)}</small>`:""}</p>\n<div class="tbl"><table><thead><tr><th>评价维度</th><th>原有</th><th>判定依据与适用限制</th><th>状态</th></tr></thead><tbody>\n${AX.map((a,i)=>`<tr><td>${a}</td><td class="n">${m.legacy[i]}</td><td>${md(m.axes[a]||"")}</td><td>${st(a)}</td></tr>`).join("")}\n</tbody></table></div><div class="guide"><b>重新判定指南</b> · ${md(m.guide)}</div></div></details>`}).join("");
+
+document.querySelector("#dlLeg tbody").innerHTML=D.dlleg.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n"><s>${r[3]}</s> <span class="tag t-n">未测量</span></td></tr>`).join("");
+
+/* 교수자: 신경망 상세 */
+const LV={"초록·서지":"t-ok","검색 확인":"t-s","원문 미확인":"t-x"};
+document.getElementById("dlList").innerHTML=D.dl.map(m=>`\n<details class="model" data-lvl="${m.lvl}"><summary><span class="no">${m.no}</span><span class="nm">${esc(m.name)} <span style="font-weight:400;color:var(--muted);font-size:13px">${esc(m.key)}</span></span><span style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end"><span class="tag ${LV[m.lvl]}">${m.lvl}</span><span class="tag ${VC[m.vc]}">文献 ${m.vc}</span></span></summary>\n<div class="body"><p class="src">关联文献 · ${link(BIB[m.bib],m.ref)}</p>\n<div class="tbl"><table><tbody>\n<tr><td style="width:130px">核心结构</td><td>${md(m.what)}</td></tr>\n<tr><td>用于判定的内容</td><td>${md(m.use)}</td></tr>\n<tr><td>局限·反例·条件</td><td>${md(m.lim)}</td></tr>\n<tr><td>文献核验</td><td><span class="tag ${VC[m.vc]}">${m.vc}</span> ${esc(m.vn)}</td></tr>\n<tr><td>实用度</td><td><span class="tag t-n">not-measured</span> 不将该文献用作当前普及率·使用排名的证据</td></tr>\n</tbody></table></div></div></details>`).join("");
+const cnt={};D.dl.forEach(m=>cnt[m.lvl]=(cnt[m.lvl]||0)+1);
+const LVL=["全部","摘要·文献信息","检索确认","未确认原文"],fl=document.getElementById("dlFilter");
+fl.innerHTML=LVL.map((l,i)=>`<button type="button" data-l="${l}" aria-pressed="${i===0}">${l} ${i?cnt[l]:D.dl.length}</button>`).join("")+`<span class="cnt" id="dlCnt" aria-live="polite"></span>`;
+function ap(l){let n=0;document.querySelectorAll("#dlList .model").forEach(d=>{const on=l==="全部"||d.dataset.lvl===l;d.hidden=!on;if(on)n++});
+ fl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===l)));document.getElementById("dlCnt").textContent=`显示 ${n} / 42`}
+fl.addEventListener("click",e=>{const b=e.target.closest("button");if(b)ap(b.dataset.l)});ap("全部");
+
+/* 교수자: 인용 검증표 */
+const used={};D.ml.forEach(m=>(used[m.bib]=used[m.bib]||[]).push(m.name));
+const KIND={ml:"机器学习",dl:"神经网络",method:"方法论",extra:"补充"};
+document.querySelector("#vt tbody").innerHTML=D.bib.map(b=>`<tr data-vc="${b.vc}"><td class="c">${KIND[b.kind]}${b.kind==="method"?" "+b.id:""}</td><td>${link(b,b.full)}</td><td>${esc(used[b.id]?used[b.id].join(", "):b.role)}</td><td class="c"><span class="tag ${VC[b.vc]}">${b.vc}</span></td><td>${esc(b.vn)}</td></tr>`).join("");
+const vf=document.getElementById("vtFilter"),VL=["全部","OK","注意","修正"];
+const vcnt={};D.bib.forEach(b=>vcnt[b.vc]=(vcnt[b.vc]||0)+1);
+vf.innerHTML=VL.map((l,i)=>`<button type="button" data-l="${l}" aria-pressed="${i===0}">${l} ${i?(vcnt[l]||0):D.bib.length}</button>`).join("");
+vf.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const l=b.dataset.l;
+ document.querySelectorAll("#vt tbody tr").forEach(r=>r.hidden=!(l==="全部"||r.dataset.vc===l));
+ vf.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.l===l)))});
+</script>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},svg:{fontCache:"global"}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
