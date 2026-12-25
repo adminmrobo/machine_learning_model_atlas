@@ -220,6 +220,7 @@ table.vt td.c{white-space:nowrap}
 <!-- /lab-kg:head -->
 
 
+
 <link rel="alternate" hreflang="ko" href="criteria.html"><link rel="alternate" hreflang="en" href="criteria.en.html"><link rel="alternate" hreflang="zh-CN" href="criteria.zh.html"><link rel="alternate" hreflang="ja" href="criteria.ja.html"><link rel="alternate" hreflang="uz" href="criteria.uz.html"><link rel="alternate" hreflang="ru" href="criteria.ru.html"><link rel="alternate" hreflang="vi" href="criteria.vi.html"><link rel="alternate" hreflang="x-default" href="criteria.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body data-v="pub">
@@ -607,10 +608,16 @@ setV(v0||"pub",false);
 
 /* 일반인: 머신러닝 카드 */
 const bars=(n)=>`<span class="cells">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span>`;
-document.getElementById("pubML").innerHTML=D.ml.map(m=>{const b=BIB[m.bib];return `\n<div class="mc"><div class="t"><span>${m.no}</span><b>${esc(m.name)}</b></div>\n<p>${esc(m.plain)}</p>\n<div class="mbars"><span>Expressiveness</span>${bars(m.legacy[0])}<span>Ease of interpretation</span>${bars(m.legacy[1])}<span>Ease of use</span>${bars(m.legacy[2])}<span>Utility</span><span>Not measured</span></div>\n<div class="ref">${roleTag(m.role)} ${link(b,b.short)} <span title="Bibliographic check ${b.vc}">${mark(b.vc)}</span>${m.rnote?`<br><small style="color:var(--muted)">${esc(m.rnote)}</small>`:""}</div></div>`}).join("");
+document.getElementById("pubML").innerHTML=D.ml.map(m=>{const b=BIB[m.bib];return `
+<div class="mc"><div class="t"><span>${m.no}</span><b>${esc(m.name)}</b></div>
+<p>${esc(m.plain)}</p>
+<div class="mbars"><span>Expressiveness</span>${bars(m.legacy[0])}<span>Ease of interpretation</span>${bars(m.legacy[1])}<span>Ease of use</span>${bars(m.legacy[2])}<span>Utility</span><span>Not measured</span></div>
+<div class="ref">${roleTag(m.role)} ${link(b,b.short)} <span title="Bibliographic check ${b.vc}">${mark(b.vc)}</span>${m.rnote?`<br><small style="color:var(--muted)">${esc(m.rnote)}</small>`:""}</div></div>`}).join("");
 
 /* 일반인: 신경망 목록 */
-document.getElementById("pubDL").innerHTML=D.dl.map(m=>`\n<div class="dlrow"><span class="no">${m.no}</span><div><b>${esc(m.name)}</b><span class="k">${esc(m.key)}</span><p>${md(m.what)}</p>\n<div class="ref">Starting point · ${link(BIB[m.bib],m.ref)} <span title="Bibliographic check ${m.vc}">${mark(m.vc)}</span></div></div></div>`).join("");
+document.getElementById("pubDL").innerHTML=D.dl.map(m=>`
+<div class="dlrow"><span class="no">${m.no}</span><div><b>${esc(m.name)}</b><span class="k">${esc(m.key)}</span><p>${md(m.what)}</p>
+<div class="ref">Starting point · ${link(BIB[m.bib],m.ref)} <span title="Bibliographic check ${m.vc}">${mark(m.vc)}</span></div></div></div>`).join("");
 
 /* 일반인: 고친 곳 */
 document.getElementById("pubFix").innerHTML=D.bib.filter(b=>b.vc!=="OK").sort((a,b)=>(a.vc==="Corrected"?0:1)-(b.vc==="Corrected"?0:1)).map(b=>`<li><span class="tag ${VC[b.vc]}">${b.vc==="수정"?"고침":"주의"}</span> <b>${esc(b.short)}</b> — ${esc(b.vn)}</li>`).join("");
@@ -622,13 +629,28 @@ document.getElementById("bibPub").innerHTML=GRP.map(([k,t])=>`<h3>${t}</h3><ol>$
 /* 교수자: 머신러닝 상세 */
 const AX=["Expressiveness","Interpretability","Ease of use","Current use"];
 const st=a=>a==="Current use"?'<span class="tag t-n">not-measured</span>':'<span class="tag t-j">author-judgment</span>';
-document.getElementById("mlList").innerHTML=D.ml.map(m=>{const b=BIB[m.bib];return `\n<details class="model"><summary><span class="no">${m.no}</span><span class="nm">${esc(m.name)}</span>\n<span class="legacy" aria-label="Legacy score ${m.legacy.join(", ")}">${m.legacy.slice(0,3).join(" / ")} / <s>${m.legacy[3]}</s> <span class="tag t-n">Utility not measured</span></span></summary>\n<div class="body"><p class="src">Implementation facts · <a href="${esc(m.url)}">${esc(m.src)}</a><br>Starting-point research · ${roleTag(m.role)} <span style="font-size:12.5px;color:var(--muted)">${esc(m.role)}</span> · ${link(b,b.full)} <span class="tag ${VC[b.vc]}">${b.vc}</span>${m.rnote?`<br><small style="color:var(--muted)">${esc(m.rnote)}</small>`:""}${b.vc!=="OK"?`<br><small style="color:var(--warn)">${esc(b.vn)}</small>`:""}</p>\n<div class="tbl"><table><thead><tr><th>Evaluation axis</th><th>Legacy</th><th>Basis for the verdict and limits of its application</th><th>Status</th></tr></thead><tbody>\n${AX.map((a,i)=>`<tr><td>${a}</td><td class="n">${m.legacy[i]}</td><td>${md(m.axes[a]||"")}</td><td>${st(a)}</td></tr>`).join("")}\n</tbody></table></div><div class="guide"><b>Re-judgment guide</b> · ${md(m.guide)}</div></div></details>`}).join("");
+document.getElementById("mlList").innerHTML=D.ml.map(m=>{const b=BIB[m.bib];return `
+<details class="model"><summary><span class="no">${m.no}</span><span class="nm">${esc(m.name)}</span>
+<span class="legacy" aria-label="Legacy score ${m.legacy.join(", ")}">${m.legacy.slice(0,3).join(" / ")} / <s>${m.legacy[3]}</s> <span class="tag t-n">Utility not measured</span></span></summary>
+<div class="body"><p class="src">Implementation facts · <a href="${esc(m.url)}">${esc(m.src)}</a><br>Starting-point research · ${roleTag(m.role)} <span style="font-size:12.5px;color:var(--muted)">${esc(m.role)}</span> · ${link(b,b.full)} <span class="tag ${VC[b.vc]}">${b.vc}</span>${m.rnote?`<br><small style="color:var(--muted)">${esc(m.rnote)}</small>`:""}${b.vc!=="OK"?`<br><small style="color:var(--warn)">${esc(b.vn)}</small>`:""}</p>
+<div class="tbl"><table><thead><tr><th>Evaluation axis</th><th>Legacy</th><th>Basis for the verdict and limits of its application</th><th>Status</th></tr></thead><tbody>
+${AX.map((a,i)=>`<tr><td>${a}</td><td class="n">${m.legacy[i]}</td><td>${md(m.axes[a]||"")}</td><td>${st(a)}</td></tr>`).join("")}
+</tbody></table></div><div class="guide"><b>Re-judgment guide</b> · ${md(m.guide)}</div></div></details>`}).join("");
 
 document.querySelector("#dlLeg tbody").innerHTML=D.dlleg.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n"><s>${r[3]}</s> <span class="tag t-n">unmeasured</span></td></tr>`).join("");
 
 /* 교수자: 신경망 상세 */
 const LV={"초록·서지":"t-ok","검색 확인":"t-s","원문 미확인":"t-x"};
-document.getElementById("dlList").innerHTML=D.dl.map(m=>`\n<details class="model" data-lvl="${m.lvl}"><summary><span class="no">${m.no}</span><span class="nm">${esc(m.name)} <span style="font-weight:400;color:var(--muted);font-size:13px">${esc(m.key)}</span></span><span style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end"><span class="tag ${LV[m.lvl]}">${m.lvl}</span><span class="tag ${VC[m.vc]}">bibliography ${m.vc}</span></span></summary>\n<div class="body"><p class="src">Linked literature · ${link(BIB[m.bib],m.ref)}</p>\n<div class="tbl"><table><tbody>\n<tr><td style="width:130px">Core structure</td><td>${md(m.what)}</td></tr>\n<tr><td>Content used for judgment</td><td>${md(m.use)}</td></tr>\n<tr><td>Limits, counterexamples, conditions</td><td>${md(m.lim)}</td></tr>\n<tr><td>Bibliographic verification</td><td><span class="tag ${VC[m.vc]}">${m.vc}</span> ${esc(m.vn)}</td></tr>\n<tr><td>Practical use</td><td><span class="tag t-n">not-measured</span> This source is not used as evidence for current adoption rates or usage rankings</td></tr>\n</tbody></table></div></div></details>`).join("");
+document.getElementById("dlList").innerHTML=D.dl.map(m=>`
+<details class="model" data-lvl="${m.lvl}"><summary><span class="no">${m.no}</span><span class="nm">${esc(m.name)} <span style="font-weight:400;color:var(--muted);font-size:13px">${esc(m.key)}</span></span><span style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end"><span class="tag ${LV[m.lvl]}">${m.lvl}</span><span class="tag ${VC[m.vc]}">bibliography ${m.vc}</span></span></summary>
+<div class="body"><p class="src">Linked literature · ${link(BIB[m.bib],m.ref)}</p>
+<div class="tbl"><table><tbody>
+<tr><td style="width:130px">Core structure</td><td>${md(m.what)}</td></tr>
+<tr><td>Content used for judgment</td><td>${md(m.use)}</td></tr>
+<tr><td>Limits, counterexamples, conditions</td><td>${md(m.lim)}</td></tr>
+<tr><td>Bibliographic verification</td><td><span class="tag ${VC[m.vc]}">${m.vc}</span> ${esc(m.vn)}</td></tr>
+<tr><td>Practical use</td><td><span class="tag t-n">not-measured</span> This source is not used as evidence for current adoption rates or usage rankings</td></tr>
+</tbody></table></div></div></details>`).join("");
 const cnt={};D.dl.forEach(m=>cnt[m.lvl]=(cnt[m.lvl]||0)+1);
 const LVL=["All","Abstract/bibliography","Search confirmed","Original not checked"],fl=document.getElementById("dlFilter");
 fl.innerHTML=LVL.map((l,i)=>`<button type="button" data-l="${l}" aria-pressed="${i===0}">${l} ${i?cnt[l]:D.dl.length}</button>`).join("")+`<span class="cnt" id="dlCnt" aria-live="polite"></span>`;
